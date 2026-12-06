@@ -1,12 +1,12 @@
 # Azure Free launch and recovery
 
-The owner selected Azure Static Web Apps Free to learn Azure. Domain registration stays with the current Square/Squarespace provider; the exact account and DNS capabilities have not been inspected. Email uses contact@step3software.com, with the mailbox service still to be selected and configured.
+The owner selected Azure Static Web Apps Free to learn Azure. Hosting was provisioned on 2026-12-05 after the owner explicitly requested it. Domain registration stays with Squarespace. Public Microsoft 365 MX/SPF records are present; the owner is configuring contact@step3software.com. Mailbox delivery is not yet verified.
 
-## Owner setup still needed
+## Current hosting and remaining setup
 
-Create an Azure account/subscription under the intended business identity. Account creation may require personal identity, a payment method and agreement to terms; the owner completes those steps. No subscription or cloud resource has been created in this run.
+Azure CLI 2.94.0 is connected to the enabled Azure subscription 1. Resource group step3software-prod contains the single Free-tier Static Web App step3software in East US 2. Deployment initial-static-site succeeded. Its generated HTTPS address is https://agreeable-rock-06f53610f.5.azurestaticapps.net and currently serves the Azure placeholder, not the website. No repository connection, custom domain or website content deployment is configured.
 
-Decide the mail provider separately, configure the domain and verify receiving and replying before launch. Website hosting does not provide a mailbox. Never send deployment credentials through chat or commit them.
+Finish Microsoft 365 mailbox setup and verify receiving and replying before launch. Website hosting does not provide a mailbox. Never send deployment credentials through chat or commit them.
 
 ## Infrastructure
 
@@ -27,7 +27,7 @@ Inspect the actual change set, name availability, region support and existing re
 az deployment group create --resource-group step3software-prod --name initial-static-site --template-file infra/azure-static-web-app.json
 ```
 
-Azure CLI was not available and no Azure subscription exists yet, so account-aware validation, what-if and deployment are pending. The template's local structural checks are not equivalent to those Azure checks.
+Executed on 2026-12-05: Microsoft.Web registration, resource-group creation, account-aware template validation, what-if and ARM deployment. Validation succeeded; what-if showed one Create for the Free Static Web App; deployment succeeded. The observed app remains Free with enterprise CDN disabled and no custom domains. See verification.md for the source/template identity and checks. Do not rerun the initial provisioning procedure merely to deploy site content.
 
 ## Configure delivery
 
