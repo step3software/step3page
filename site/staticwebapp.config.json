@@ -10,21 +10,5 @@
     ".mjs": "text/javascript",
     ".svg": "image/svg+xml"
   },
-  "routes": [
-    {
-      "route": "/demos/reconciliation",
-      "redirect": "/demos/reconciliation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/demos/form-automation",
-      "redirect": "/demos/form-automation/",
-      "statusCode": 301
-    },
-    {
-      "route": "/contact",
-      "redirect": "/contact/",
-      "statusCode": 301
-    }
-  ]
+  "trailingSlash": "always"
 }

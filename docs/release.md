@@ -4,13 +4,13 @@ The owner selected Azure Static Web Apps Free to learn Azure. Hosting was provis
 
 ## Current hosting and remaining setup
 
-Azure CLI 2.94.0 is connected to the enabled Azure subscription 1. Resource group step3software-prod contains the single Free-tier Static Web App step3software in East US 2. Deployment initial-static-site succeeded. Its generated HTTPS address is https://agreeable-rock-06f53610f.5.azurestaticapps.net and currently serves the Azure placeholder, not the website. No Azure-managed repository connection or custom domain is configured. The production GitHub environment is configured for master only, with the app deployment token stored as an environment secret and the generated HTTPS URL as its environment variable. Website content deployment is pending the authorized merge/manual release.
+Azure CLI 2.94.0 is connected to the enabled Azure subscription 1. Resource group step3software-prod contains the single Free-tier Static Web App step3software in East US 2. Deployment initial-static-site succeeded. Its generated HTTPS address is https://agreeable-rock-06f53610f.5.azurestaticapps.net. PR #1 was merged and initial content deployment run 47599568556 succeeded; exact deployment identity and subsequent hosted corrections are recorded in verification.md and GitHub run/PR records. No Azure-managed repository connection or custom domain is configured. The production GitHub environment is configured for master only, with the app deployment token stored as an environment secret and the generated HTTPS URL as its environment variable. Subsequent releases use the same master-only manual workflow.
 
 Finish Microsoft 365 mailbox setup and verify receiving and replying before announcing the custom domain. The owner explicitly authorized deploying the website to its Azure hostname; actual mail delivery remains an owner check. Website hosting does not provide a mailbox. Never send deployment credentials through chat or commit them.
 
 ## Infrastructure
 
-infra/azure-static-web-app.json declares one Microsoft.Web/staticSites resource on the Free SKU. It adds no database, API, paid edge service, domain registration or DNS zone. No GitHub workflow is auto-generated. The supported resource API version is 2022-09-01, verified against the official reference.
+infra/azure-static-web-app.json declares one Microsoft.Web/staticSites resource on the Free SKU. It adds no database, API, paid edge service, domain registration or DNS zone. site/staticwebapp.config.json uses trailingSlash: always for directory URL normalization; each interactive page also uses a root-relative module URL so its script does not depend on the visitor typing a trailing slash. No GitHub workflow is auto-generated. The supported resource API version is 2022-09-01, verified against the official reference.
 
 After account setup, verify the selected subscription and resource group before writes. These commands are a release procedure, not evidence of execution:
 
