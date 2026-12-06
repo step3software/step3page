@@ -1,0 +1,30 @@
+{
+  "globalHeaders": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Cache-Control": "public, max-age=0, must-revalidate"
+  },
+  "mimeTypes": {
+    ".mjs": "text/javascript",
+    ".svg": "image/svg+xml"
+  },
+  "routes": [
+    {
+      "route": "/demos/reconciliation",
+      "redirect": "/demos/reconciliation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/demos/form-automation",
+      "redirect": "/demos/form-automation/",
+      "statusCode": 301
+    },
+    {
+      "route": "/contact",
+      "redirect": "/contact/",
+      "statusCode": 301
+    }
+  ]
+}

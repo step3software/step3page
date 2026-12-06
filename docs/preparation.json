@@ -1,0 +1,301 @@
+{
+  "milestone_id": null,
+  "plan_sha256": "913531314be3beb2a8de2cc8d74539fd0382c3073268e177cd9470a305ee0e7e",
+  "base_revision": "08cee71baff92fba43d9633552992cc2d3ce6a44",
+  "implementation_branch": "feat/business-launch",
+  "validation_commands": [
+    "npm test",
+    "npm run build",
+    "npm run build:release",
+    "npm run preview"
+  ],
+  "handoff_instructions": [
+    "Implement only the listed static site, demos, build/test and documentation paths",
+    "Keep contact configuration explicit; release build rejects missing email",
+    "Keep birding outside first release",
+    "Verify source, synthetic browser journeys, narrow screens and release assets",
+    "Publish feature branch and draft PR; do not merge automatically",
+    "Azure is selected; do not provision AWS or research birding during the initial launch",
+    "Branding follow-up: replace temporary wordmark and favicon, align color tokens, preserve all demo logic, contact behavior and release gates."
+  ],
+  "open_questions": [],
+  "file_changes": [
+    {
+      "path": "AGENTS.md",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "README.md",
+      "operation": "modify",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": ".gitignore",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "package.json",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/index.html",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/styles.css",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/site-config.json",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/assets/mark.svg",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/robots.txt",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/sitemap.xml",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/demos/reconciliation/index.html",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/demos/reconciliation/app.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/demos/form-automation/index.html",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/demos/form-automation/app.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/contact/index.html",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/contact/app.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/lib/reconciliation.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/lib/automation.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "scripts/build.mjs",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "tests/demos.test.mjs",
+      "operation": "create",
+      "implementation": "Verify independent domain expectations and relevant malformed/duplicate/precision cases",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/README.md",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/launch-plan.json",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/preparation.json",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/release.md",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/verification.md",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "infra/azure-static-web-app.json",
+      "operation": "create",
+      "implementation": "Prepare the explicitly selected Azure Free static release with manual deployment, public response configuration, reproducible source and no cloud activation",
+      "verification": [
+        "Source and JSON validation",
+        "npm test",
+        "npm run build:release",
+        "Actual Azure validation and deployment pending subscription"
+      ]
+    },
+    {
+      "path": ".github/workflows/deploy-azure.yml",
+      "operation": "create",
+      "implementation": "Prepare the explicitly selected Azure Free static release with manual deployment, public response configuration, reproducible source and no cloud activation",
+      "verification": [
+        "Source and JSON validation",
+        "npm test",
+        "npm run build:release",
+        "Actual Azure validation and deployment pending subscription"
+      ]
+    },
+    {
+      "path": "site/staticwebapp.config.json",
+      "operation": "create",
+      "implementation": "Prepare the explicitly selected Azure Free static release with manual deployment, public response configuration, reproducible source and no cloud activation",
+      "verification": [
+        "Source and JSON validation",
+        "npm test",
+        "npm run build:release",
+        "Actual Azure validation and deployment pending subscription"
+      ]
+    },
+    {
+      "path": ".gitattributes",
+      "operation": "create",
+      "implementation": "Prepare the explicitly selected Azure Free static release with manual deployment, public response configuration, reproducible source and no cloud activation",
+      "verification": [
+        "Source and JSON validation",
+        "npm test",
+        "npm run build:release",
+        "Actual Azure validation and deployment pending subscription"
+      ]
+    },
+    {
+      "path": "site/assets/logo.svg",
+      "operation": "create",
+      "implementation": "Wrap the owner-supplied vector fragment as a standalone SVG for shared header/footer branding; retain its artwork and local gradients.",
+      "verification": [
+        "XML and SVG safety validation",
+        "Source path preservation",
+        "Production build and shared-page asset checks"
+      ]
+    }
+  ]
+}
