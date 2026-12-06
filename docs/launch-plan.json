@@ -31,7 +31,7 @@
     "No credentials or production data",
     "Preserve existing master as base and use feat/business-launch",
     "No auto-deploy on push",
-    "No paid tier upgrade, account creation, terms acceptance, cloud provisioning, deployment or DNS operation has been performed"
+    "Azure Free only; no paid tier upgrade. Merge, content release and DNS operations require owner authority. Current provisioning and release evidence lives in docs/release.md and docs/verification.md."
   ],
   "decisions": [
     {

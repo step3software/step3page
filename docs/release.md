@@ -4,9 +4,9 @@ The owner selected Azure Static Web Apps Free to learn Azure. Hosting was provis
 
 ## Current hosting and remaining setup
 
-Azure CLI 2.94.0 is connected to the enabled Azure subscription 1. Resource group step3software-prod contains the single Free-tier Static Web App step3software in East US 2. Deployment initial-static-site succeeded. Its generated HTTPS address is https://agreeable-rock-06f53610f.5.azurestaticapps.net and currently serves the Azure placeholder, not the website. No repository connection, custom domain or website content deployment is configured.
+Azure CLI 2.94.0 is connected to the enabled Azure subscription 1. Resource group step3software-prod contains the single Free-tier Static Web App step3software in East US 2. Deployment initial-static-site succeeded. Its generated HTTPS address is https://agreeable-rock-06f53610f.5.azurestaticapps.net and currently serves the Azure placeholder, not the website. No Azure-managed repository connection or custom domain is configured. The production GitHub environment is configured for master only, with the app deployment token stored as an environment secret and the generated HTTPS URL as its environment variable. Website content deployment is pending the authorized merge/manual release.
 
-Finish Microsoft 365 mailbox setup and verify receiving and replying before launch. Website hosting does not provide a mailbox. Never send deployment credentials through chat or commit them.
+Finish Microsoft 365 mailbox setup and verify receiving and replying before announcing the custom domain. The owner explicitly authorized deploying the website to its Azure hostname; actual mail delivery remains an owner check. Website hosting does not provide a mailbox. Never send deployment credentials through chat or commit them.
 
 ## Infrastructure
 
@@ -33,7 +33,7 @@ Executed on 2026-12-05: Microsoft.Web registration, resource-group creation, acc
 
 In GitHub, create the production environment and retain protection appropriate to the repository. Store the Static Web App deployment token directly in its environment secret named AZURE_STATIC_WEB_APPS_API_TOKEN. Set the environment variable AZURE_STATIC_WEB_APP_URL to the actual generated Azure hostname. The token is a deployment credential, not a language-model API key. Never print it in logs or paste it into chat.
 
-.github/workflows/deploy-azure.yml is manual only, runs only from master, checks out the exact triggering SHA, runs the focused tests, builds production assets, retains the artifact and uploads the prebuilt dist/. Feature pushes and PRs run checks only. No deployment workflow has run.
+.github/workflows/deploy-azure.yml is manual only, runs only from master, checks out the exact triggering SHA, runs the focused tests, builds production assets, retains the artifact and uploads the prebuilt dist/. Feature pushes and PRs run checks only. The owner explicitly authorized review, bounded fixes, merging PR #1 and deploying to Azure on 2026-12-05. This authority does not include custom-domain DNS changes. Deployment results belong in verification.md and the GitHub run record.
 
 ## Review and release
 
