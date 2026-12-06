@@ -10,5 +10,5 @@
     ".mjs": "text/javascript",
     ".svg": "image/svg+xml"
   },
-  "trailingSlash": "always"
+  "trailingSlash": "auto"
 }
