@@ -1,4 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form automation demo | Step3Software</title><meta name="description" content="Try a working form automation simulator. Review fictional onboarding data, preview field mappings and fill a mock portal."><link rel="canonical" href="https://step3software.com/demos/form-automation/"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/styles.css"><script type="module" src="/demos/form-automation/app.mjs"></script></head><body>{{HEADER}}<main id="main" class="wrap demo-page"><a class="breadcrumb" href="/#demos">All demos</a><div class="demo-title"><div><p class="eyebrow">FORM AUTOMATION</p><h1>Enter it once.<br>Skip the retyping.</h1></div><p>Prepare a fictional new hire, review the field mapping, then fill a mock portal. Nothing is sent or submitted.</p></div><div class="demo-toolbar"><span class="tag">Fictional employee · simulated portal</span><span>Runs entirely in your browser.</span></div>
-<section class="workspace automation-workspace" aria-label="Form automation workspace"><div class="automation-grid"><form id="source-form" novalidate><div class="panel-heading"><h2>New-hire information</h2><button type="button" class="plain-button" id="reset">Reset example</button></div><div class="form-grid"><div class="form-field"><label for="firstName">First name</label><input id="firstName" name="firstName" type="text" autocomplete="off" aria-describedby="firstName-error"><span class="field-error" id="firstName-error"></span></div><div class="form-field"><label for="lastName">Last name</label><input id="lastName" name="lastName" type="text" autocomplete="off" aria-describedby="lastName-error"><span class="field-error" id="lastName-error"></span></div><div class="form-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="off" aria-describedby="email-error"><span class="field-error" id="email-error"></span></div><div class="form-field"><label for="role">Role</label><input id="role" name="role" type="text" autocomplete="off" aria-describedby="role-error"><span class="field-error" id="role-error"></span></div><div class="form-field"><label for="startDate">Start date</label><input id="startDate" name="startDate" type="date" autocomplete="off" aria-describedby="startDate-error"><span class="field-error" id="startDate-error"></span></div><div class="form-field"><label for="department">Department</label><input id="department" name="department" type="text" autocomplete="off" aria-describedby="department-error"><span class="field-error" id="department-error"></span></div></div><button type="submit">Preview mapping</button></form><section class="target-panel" aria-label="Mock HR portal"><div class="panel-heading"><h2>Example HR portal</h2><span class="tag">Simulation</span></div><div class="form-grid"><div class="form-field"><label for="target-firstName">First name</label><input id="target-firstName" type="text" readonly tabindex="-1"></div><div class="form-field"><label for="target-lastName">Last name</label><input id="target-lastName" type="text" readonly tabindex="-1"></div><div class="form-field"><label for="target-email">Email</label><input id="target-email" type="email" readonly tabindex="-1"></div><div class="form-field"><label for="target-role">Role</label><input id="target-role" type="text" readonly tabindex="-1"></div><div class="form-field"><label for="target-startDate">Start date</label><input id="target-startDate" type="date" readonly tabindex="-1"></div><div class="form-field"><label for="target-department">Department</label><input id="target-department" type="text" readonly tabindex="-1"></div></div><p class="field-note" id="target-status">The mock portal is empty. Preview the mapping first.</p></section></div>
-<p class="feedback" id="feedback" role="status" aria-live="polite"></p><section class="mapping" aria-label="Field mapping preview"><div class="result-heading"><h2>Review the mapping</h2><button id="fill" disabled>Fill mock form</button></div><div class="table-scroll"><table><caption class="sr-only">Source information mapped to the mock portal</caption><thead><tr><th scope="col">Source field</th><th scope="col">Value</th><th scope="col">Destination field</th></tr></thead><tbody id="mapping-results"><tr><td colspan="3">Preview mapping to review the values before filling.</td></tr></tbody></table></div></section></section>
-<section class="demo-followup"><div><p class="eyebrow">THE BUSINESS CONNECTION</p><h2>Your systems don't need<br>more copy and paste.</h2><p>Real integrations need the right permissions, validation and recovery. This simulator shows the basic interaction without connecting to a live system.</p></div><a class="button" href="/contact/?topic=Workflow%20automation">Discuss a repetitive workflow</a></section><noscript><p>This demo needs JavaScript. Contact links remain available without it.</p></noscript></main>{{FOOTER}}</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Form automation demo | Step3Software</title>
+  <meta name="description" content="Try a working form automation simulator. Review fictional onboarding data, preview field mappings and fill a mock portal.">
+  <link rel="canonical" href="https://step3software.com/demos/form-automation/">
+  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/demos/form-automation/app.mjs"></script>
+</head>
+<body>{{HEADER}}
+<main id="main" class="wrap demo-page">
+  <a class="breadcrumb" href="/#demos">All demos</a>
+  <div class="demo-title">
+    <h1>Form automation</h1>
+    <p>Review fictional new-hire information, then fill an example portal without retyping.</p>
+  </div>
+  <div class="demo-toolbar"><span class="tag">Fictional employee · simulated portal</span><span>Runs in your browser. Nothing is submitted.</span></div>
+  <section class="workspace automation-workspace" aria-label="Form automation workspace">
+    <div class="automation-grid">
+      <form id="source-form" novalidate>
+        <div class="panel-heading"><h2>New-hire information</h2><button type="button" class="plain-button" id="reset">Reset example</button></div>
+        <div class="form-grid">
+          <div class="form-field"><label for="firstName">First name</label><input id="firstName" name="firstName" type="text" autocomplete="off" aria-describedby="firstName-error"><span class="field-error" id="firstName-error"></span></div>
+          <div class="form-field"><label for="lastName">Last name</label><input id="lastName" name="lastName" type="text" autocomplete="off" aria-describedby="lastName-error"><span class="field-error" id="lastName-error"></span></div>
+          <div class="form-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="off" aria-describedby="email-error"><span class="field-error" id="email-error"></span></div>
+          <div class="form-field"><label for="role">Role</label><input id="role" name="role" type="text" autocomplete="off" aria-describedby="role-error"><span class="field-error" id="role-error"></span></div>
+          <div class="form-field"><label for="startDate">Start date</label><input id="startDate" name="startDate" type="date" autocomplete="off" aria-describedby="startDate-error"><span class="field-error" id="startDate-error"></span></div>
+          <div class="form-field"><label for="department">Department</label><input id="department" name="department" type="text" autocomplete="off" aria-describedby="department-error"><span class="field-error" id="department-error"></span></div>
+        </div>
+        <button type="submit">Preview mapping</button>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </form>
+      <section class="mapping" aria-label="Field mapping preview">
+        <div class="result-heading"><h2>Review the mapping</h2><button id="fill" disabled>Fill mock form</button></div>
+        <div class="table-scroll" tabindex="0" aria-label="Field mapping values">
+          <table><caption class="sr-only">Information mapped to the same fields in the mock portal</caption>
+            <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
+            <tbody id="mapping-results"><tr><td colspan="2">Preview mapping to review the values before filling.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="target-panel" aria-label="Mock HR portal">
+        <div class="panel-heading"><h2>Example HR portal</h2><span class="tag">Simulation</span></div>
+        <div class="form-grid">
+          <div class="form-field"><label for="target-firstName">First name</label><input id="target-firstName" type="text" readonly tabindex="-1"></div>
+          <div class="form-field"><label for="target-lastName">Last name</label><input id="target-lastName" type="text" readonly tabindex="-1"></div>
+          <div class="form-field"><label for="target-email">Email</label><input id="target-email" type="email" readonly tabindex="-1"></div>
+          <div class="form-field"><label for="target-role">Role</label><input id="target-role" type="text" readonly tabindex="-1"></div>
+          <div class="form-field"><label for="target-startDate">Start date</label><input id="target-startDate" type="date" readonly tabindex="-1"></div>
+          <div class="form-field"><label for="target-department">Department</label><input id="target-department" type="text" readonly tabindex="-1"></div>
+        </div>
+        <p class="field-note" id="target-status">The example portal is empty.</p>
+      </section>
+    </div>
+  </section>
+  <section class="demo-followup"><div><p class="eyebrow">THE BUSINESS CONNECTION</p><h2>Your systems don't need<br>more copy and paste.</h2><p>Real integrations need the right permissions, validation and recovery. This simulator shows the interaction without connecting to a live system.</p></div><a class="button" href="/contact/?topic=Workflow%20automation">Discuss a repetitive workflow</a></section>
+  <noscript><p>This demo needs JavaScript. Contact links remain available without it.</p></noscript>
+</main>{{FOOTER}}
+</body></html>
