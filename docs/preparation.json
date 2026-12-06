@@ -1,7 +1,7 @@
 {
   "milestone_id": null,
-  "plan_sha256": "53b96d83ea338f2af0990a01a88edf053eaa8b3d292c4827dfbe70a55eaf4355",
-  "base_revision": "5955eda78df8b2235d2c7c307882433c163079ba",
+  "plan_sha256": "3bdbfffc8a484e2de58c4565f7d6c0c4aa394ec152d3de5ecf7945b772c40249",
+  "base_revision": "8f5b58cc07bd535765bcd6a6e05df9907262143f",
   "implementation_branch": "feat/business-launch",
   "validation_commands": [
     "npm test",
@@ -14,7 +14,8 @@
     "Keep contact configuration explicit; release build rejects missing email",
     "Keep birding outside first release",
     "Verify source, synthetic browser journeys, narrow screens and release assets",
-    "Publish feature branch and draft PR; do not merge automatically"
+    "Publish feature branch and draft PR; do not merge automatically",
+    "Azure is selected; do not provision AWS or research birding during the initial launch"
   ],
   "open_questions": [],
   "file_changes": [
@@ -239,6 +240,50 @@
       "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
       "verification": [
         "Content/path check"
+      ]
+    },
+    {
+      "path": "infra/azure-static-web-app.json",
+      "operation": "create",
+      "implementation": "Prepare the explicitly selected Azure Free static release with manual deployment, public response configuration, reproducible source and no cloud activation",
+      "verification": [
+        "Source and JSON validation",
+        "npm test",
+        "npm run build:release",
+        "Actual Azure validation and deployment pending subscription"
+      ]
+    },
+    {
+      "path": ".github/workflows/deploy-azure.yml",
+      "operation": "create",
+      "implementation": "Prepare the explicitly selected Azure Free static release with manual deployment, public response configuration, reproducible source and no cloud activation",
+      "verification": [
+        "Source and JSON validation",
+        "npm test",
+        "npm run build:release",
+        "Actual Azure validation and deployment pending subscription"
+      ]
+    },
+    {
+      "path": "site/staticwebapp.config.json",
+      "operation": "create",
+      "implementation": "Prepare the explicitly selected Azure Free static release with manual deployment, public response configuration, reproducible source and no cloud activation",
+      "verification": [
+        "Source and JSON validation",
+        "npm test",
+        "npm run build:release",
+        "Actual Azure validation and deployment pending subscription"
+      ]
+    },
+    {
+      "path": ".gitattributes",
+      "operation": "create",
+      "implementation": "Prepare the explicitly selected Azure Free static release with manual deployment, public response configuration, reproducible source and no cloud activation",
+      "verification": [
+        "Source and JSON validation",
+        "npm test",
+        "npm run build:release",
+        "Actual Azure validation and deployment pending subscription"
       ]
     }
   ]

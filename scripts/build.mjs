@@ -1,5 +1,6 @@
-import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { resolve, join, relative } from 'node:path';
+import { tmpdir } from 'node:os';
+import { cp, mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { resolve, join, relative, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -10,6 +11,12 @@ export async function build({ release = false, output = join(root, 'dist') } = {
   if (new URL(config.origin).protocol !== 'https:') throw new Error('The canonical origin must use HTTPS.');
   const header = '<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Step3Software home"><img src="/assets/mark.svg" alt="" width="33" height="33">step3<span>software</span></a><nav aria-label="Main navigation"><a href="/#services">Services</a><a href="/#demos">Demos</a><a href="/#experience">Experience</a><a class="nav-contact" href="/contact/">Let\'s talk</a></nav></div></header>';
   const footer = '<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="26" height="26">step3<span>software</span></a><p>Practical AI. Thoughtful software. Hands-on delivery.</p><a href="mailto:' + escape(config.email) + '">' + escape(config.email) + '</a></div></footer>';
+  output = resolve(output);
+  const expected = join(root, 'dist');
+  const testDirectory = dirname(output) === resolve(tmpdir()) && basename(output).startsWith('step3-build-');
+  if (output !== expected && !testDirectory) throw new Error('Refuse to replace a directory outside the generated dist or an owned build-test directory.');
+  // Resolve and restrict the generated destination before removing stale artifacts.
+  await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   await cp(join(root, 'site'), output, { recursive: true });
   const files = [];

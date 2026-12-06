@@ -78,3 +78,28 @@ test('production build resolves templates, links every local resource and produc
     assert.equal(receipt.release, true); assert.equal(receipt.files.length, manifest.length);
   } finally { await rm(output, { recursive: true, force: true }); }
 });
+
+test('Azure candidate stays on Free and configures static modules without adding an API or database', async () => {
+  const template = JSON.parse(await readFile(new URL('../infra/azure-static-web-app.json', import.meta.url)));
+  assert.equal(template.resources.length, 1);
+  assert.equal(template.resources[0].type, 'Microsoft.Web/staticSites');
+  assert.deepEqual(template.resources[0].sku, { name: 'Free', tier: 'Free' });
+  const config = JSON.parse(await readFile(new URL('../site/staticwebapp.config.json', import.meta.url)));
+  assert.equal(config.mimeTypes['.mjs'], 'text/javascript');
+  assert.match(config.globalHeaders['Content-Security-Policy'], /connect-src 'none'/);
+  const deployment = await readFile(new URL('../.github/workflows/deploy-azure.yml', import.meta.url), 'utf8');
+  assert.match(deployment, /workflow_dispatch/);
+  assert.doesNotMatch(deployment, /^\s+(push|pull_request):/m);
+  assert.match(deployment, /github.ref == 'refs\/heads\/master'/);
+});
+test('build removes stale generated files and refuses unrelated output directories', async () => {
+  const output = await mkdtemp(join(tmpdir(), 'step3-build-'));
+  try {
+    const { writeFile } = await import('node:fs/promises');
+    await writeFile(join(output, 'obsolete.html'), 'obsolete release');
+    const manifest = await build({ release: true, output });
+    assert.ok(!manifest.some(x => x.path === 'obsolete.html'));
+    assert.ok(!(await readdir(output)).includes('obsolete.html'));
+    await assert.rejects(() => build({ output: tmpdir() }), /Refuse to replace/);
+  } finally { await rm(output, { recursive: true, force: true }); }
+});

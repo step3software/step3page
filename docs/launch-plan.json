@@ -30,18 +30,26 @@
   "constraints": [
     "No credentials or production data",
     "Preserve existing master as base and use feat/business-launch",
-    "No auto-deploy on push"
+    "No auto-deploy on push",
+    "No paid tier upgrade, account creation, terms acceptance, cloud provisioning, deployment or DNS operation has been performed"
   ],
   "decisions": [
     {
       "id": "D6",
       "status": "owner_stated",
       "decision": "Complete all non-birding work first"
+    },
+    {
+      "id": "D7",
+      "status": "owner_stated",
+      "decision": "Use contact@step3software.com; domain is managed at Square; select Azure Static Web Apps Free to learn Azure. Standard pricing question is not an upgrade instruction."
     }
   ],
   "dependencies": [
-    "Contact address before production build",
-    "Hosting/domain configuration before release"
+    "Owner creates Azure subscription before cloud provisioning",
+    "Configure deployment credential securely before release",
+    "Verify domain email delivery before launch",
+    "Inspect existing DNS records before web cutover"
   ],
   "source_specification": {
     "repository": "step3software/step3page",

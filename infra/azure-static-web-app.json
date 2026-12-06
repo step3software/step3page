@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Initial Step3Software static website. Free SKU only, no API/database, no automatic source connection or domain changes."
+  },
+  "parameters": {
+    "siteName": {
+      "type": "string",
+      "defaultValue": "step3software",
+      "minLength": 2,
+      "maxLength": 60,
+      "metadata": {
+        "description": "Static Web App name; verify availability in the selected subscription."
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "eastus2",
+      "metadata": {
+        "description": "Verify regional Static Web Apps availability before deployment."
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Web/staticSites",
+      "apiVersion": "2022-09-01",
+      "name": "[parameters('siteName')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Free",
+        "tier": "Free"
+      },
+      "tags": {
+        "project": "step3software",
+        "environment": "production"
+      },
+      "properties": {
+        "buildProperties": {
+          "skipGithubActionWorkflowGeneration": true
+        },
+        "enterpriseGradeCdnStatus": "Disabled",
+        "stagingEnvironmentPolicy": "Enabled"
+      }
+    }
+  ],
+  "outputs": {
+    "defaultHostname": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Web/staticSites', parameters('siteName')), '2022-09-01').defaultHostname]"
+    },
+    "siteResourceId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Web/staticSites', parameters('siteName'))]"
+    }
+  }
+}
