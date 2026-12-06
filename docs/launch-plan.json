@@ -1,0 +1,52 @@
+{
+  "milestone_id": null,
+  "objective": "Build the initial Step3Software consulting website and two browser-local business demos; defer birding until after production release.",
+  "scope": {
+    "include": [
+      "Homepage with services and founder background",
+      "Spreadsheet reconciliation demo with independent calculations",
+      "Form-entry simulator with preview and validation",
+      "Contact email composition",
+      "Static production artifact and CI",
+      "Preview, browser QA and documented release/rollback"
+    ],
+    "exclude": [
+      "Birding research, UI, providers or implementation",
+      "Model APIs, paid services, accounts and database",
+      "Production DNS changes before exact release review",
+      "Invented customer claims, testimonials or measured savings"
+    ]
+  },
+  "acceptance_criteria": [
+    "Both demos work from included fictional data without account or network data calls",
+    "Reconciliation reveals sample discrepancies, recomputes after edits and downloads an action list",
+    "Form simulator validates and previews data before explicit fill and can reset without sending anything",
+    "Contact opens a correctly addressed email draft and is verified before release",
+    "Homepage identifies services and uses only owner-stated experience",
+    "At 320px and desktop, controls remain usable and errors preserve drafts",
+    "Build emits a complete static release with checksums",
+    "PR remains reviewable and source is published on GitHub"
+  ],
+  "constraints": [
+    "No credentials or production data",
+    "Preserve existing master as base and use feat/business-launch",
+    "No auto-deploy on push"
+  ],
+  "decisions": [
+    {
+      "id": "D6",
+      "status": "owner_stated",
+      "decision": "Complete all non-birding work first"
+    }
+  ],
+  "dependencies": [
+    "Contact address before production build",
+    "Hosting/domain configuration before release"
+  ],
+  "source_specification": {
+    "repository": "step3software/step3page",
+    "branch": "master",
+    "revision": "5955eda78df8b2235d2c7c307882433c163079ba"
+  },
+  "open_questions": []
+}

@@ -1,0 +1,245 @@
+{
+  "milestone_id": null,
+  "plan_sha256": "53b96d83ea338f2af0990a01a88edf053eaa8b3d292c4827dfbe70a55eaf4355",
+  "base_revision": "5955eda78df8b2235d2c7c307882433c163079ba",
+  "implementation_branch": "feat/business-launch",
+  "validation_commands": [
+    "npm test",
+    "npm run build",
+    "npm run build:release",
+    "npm run preview"
+  ],
+  "handoff_instructions": [
+    "Implement only the listed static site, demos, build/test and documentation paths",
+    "Keep contact configuration explicit; release build rejects missing email",
+    "Keep birding outside first release",
+    "Verify source, synthetic browser journeys, narrow screens and release assets",
+    "Publish feature branch and draft PR; do not merge automatically"
+  ],
+  "open_questions": [],
+  "file_changes": [
+    {
+      "path": "AGENTS.md",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "README.md",
+      "operation": "modify",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": ".gitignore",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "package.json",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/index.html",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/styles.css",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/site-config.json",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/assets/mark.svg",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/robots.txt",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/sitemap.xml",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/demos/reconciliation/index.html",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/demos/reconciliation/app.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/demos/form-automation/index.html",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/demos/form-automation/app.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/contact/index.html",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/contact/app.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check",
+        "Synthetic rendered journey at desktop and narrow viewport"
+      ]
+    },
+    {
+      "path": "site/lib/reconciliation.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "site/lib/automation.mjs",
+      "operation": "create",
+      "implementation": "Deliver the specified user-facing static site or demo behavior with no private data or network provider calls",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "scripts/build.mjs",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "tests/demos.test.mjs",
+      "operation": "create",
+      "implementation": "Verify independent domain expectations and relevant malformed/duplicate/precision cases",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/README.md",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/launch-plan.json",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/preparation.json",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/release.md",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    },
+    {
+      "path": "docs/verification.md",
+      "operation": "create",
+      "implementation": "Provide project navigation, reproducible build/checks, bounded delivery or exact implementation evidence",
+      "verification": [
+        "Content/path check"
+      ]
+    }
+  ]
+}

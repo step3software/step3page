@@ -1,0 +1,38 @@
+import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+export async function build({ release = false, output = join(root, 'dist') } = {}) {
+  const config = JSON.parse(await readFile(join(root, 'site/site-config.json'), 'utf8'));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email ?? '')) throw new Error('Configure a real contact email before building.');
+  if (new URL(config.origin).protocol !== 'https:') throw new Error('The canonical origin must use HTTPS.');
+  const header = '<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Step3Software home"><img src="/assets/mark.svg" alt="" width="33" height="33">step3<span>software</span></a><nav aria-label="Main navigation"><a href="/#services">Services</a><a href="/#demos">Demos</a><a href="/#experience">Experience</a><a class="nav-contact" href="/contact/">Let\'s talk</a></nav></div></header>';
+  const footer = '<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="26" height="26">step3<span>software</span></a><p>Practical AI. Thoughtful software. Hands-on delivery.</p><a href="mailto:' + escape(config.email) + '">' + escape(config.email) + '</a></div></footer>';
+  await mkdir(output, { recursive: true });
+  await cp(join(root, 'site'), output, { recursive: true });
+  const files = [];
+  async function walk(folder) { for (const entry of await readdir(folder, { withFileTypes: true })) {
+    const path = join(folder, entry.name);
+    if (entry.isDirectory()) await walk(path); else files.push(path);
+  } }
+  await walk(output);
+  const manifest = [];
+  for (const path of files.sort()) {
+    if (path.endsWith('release-manifest.json')) continue;
+    if (path.endsWith('.html')) {
+      const html = (await readFile(path, 'utf8')).replaceAll('{{HEADER}}', header).replaceAll('{{FOOTER}}', footer).replaceAll('{{EMAIL}}', escape(config.email));
+      if (/{{[A-Z_]+}}/.test(html)) throw new Error('Unresolved template in ' + relative(output, path));
+      await writeFile(path, html);
+    }
+    const bytes = await readFile(path);
+    manifest.push({ path: relative(output, path).replaceAll('\\', '/'), bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
+  }
+  await writeFile(join(output, 'release-manifest.json'), JSON.stringify({ release, files: manifest }, null, 2) + '\n');
+  return manifest;
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const manifest = await build({ release: process.argv.includes('--release') });
+  console.log('Built ' + manifest.length + ' static files in dist. ' + manifest.reduce((n, x) => n + x.bytes, 0) + ' bytes.');
+}
