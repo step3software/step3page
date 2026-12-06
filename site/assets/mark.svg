@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#113d3e"/><path d="M13 43h12V31h13V18h13v30H13z" fill="#b8f27b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="120 -6 124 124"><title>Step3Software</title><defs>
+            <linearGradient gradientUnits="userSpaceOnUse" y2="-9.45" x2="198.44" y1="158.05" x1="139.94" id="bf26774e-54f4-48f9-8c54-4c8bd2a6be96_comp-kbgakxea_r_comp-kd5pcdw0">
+                <stop stop-color="#430910" offset="0"></stop>
+                <stop stop-color="#8c1b53" offset="1"></stop>
+            </linearGradient>
+            <linearGradient xlink:href="#bf26774e-54f4-48f9-8c54-4c8bd2a6be96_comp-kbgakxea_r_comp-kd5pcdw0" y2="-6.58" x2="206.66" y1="160.92" x1="148.16" id="cd846e01-ef0c-4651-adb2-396ac8d759f7_comp-kbgakxea_r_comp-kd5pcdw0"></linearGradient>
+            <linearGradient xlink:href="#bf26774e-54f4-48f9-8c54-4c8bd2a6be96_comp-kbgakxea_r_comp-kd5pcdw0" y2="-11.12" x2="193.68" y1="156.39" x1="135.17" id="f6338eb1-1fbd-4c93-9884-895fde9ab42f_comp-kbgakxea_r_comp-kd5pcdw0"></linearGradient>
+        </defs><path fill="#2e8772" d="M195.22 15.14l-25.96 15.08-26.22-15.13L169 0l26.22 15.14z"></path><path fill="url(#bf26774e-54f4-48f9-8c54-4c8bd2a6be96_comp-kbgakxea_r_comp-kd5pcdw0)" d="M195.22 15.14l-.08 28.76-25.96 15.09.08-28.77 25.96-15.08z"></path><path fill="#2a7062" d="M221.39 47.06l-25.96 15.08L169.21 47l25.96-15.08 26.22 15.14z"></path><path fill="url(#cd846e01-ef0c-4651-adb2-396ac8d759f7_comp-kbgakxea_r_comp-kd5pcdw0)" d="M195.43 62.14l-.05 17.22-26.22-15.14.05-17.22 26.22 15.14z"></path><path fill="#1e5e52" d="M195.38 79.36l-25.96 15.08-26.22-15.13 25.96-15.09 26.22 15.14z"></path><path fill="url(#f6338eb1-1fbd-4c93-9884-895fde9ab42f_comp-kbgakxea_r_comp-kd5pcdw0)" d="M169.42 94.44l-.03 18.1-26.23-15.14.04-18.09 26.22 15.13z"></path></svg>

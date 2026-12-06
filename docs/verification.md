@@ -53,3 +53,19 @@ After rebuilding and restarting the local preview with the same response headers
 - Reset, preview and fill succeed again on the final mobile build. Temporary viewport override reset afterward.
 
 Azure account setup, hosted verification and native email delivery remain pending.
+
+## Original branding follow-up
+
+Owner approved replacing the temporary logo with the supplied original SVG and adapting the palette. Source before change: 08cee71baff92fba43d9633552992cc2d3ce6a44 on feat/business-launch.
+
+The full wordmark is site/assets/logo.svg; its 19 original paths and gradients are retained inside a standalone SVG wrapper. site/assets/mark.svg uses the original stepped symbol (six paths) as the favicon. Source attachment SHA-256: f14b67975a73e0b7d6fa2ab4a6fa7ec274285d31d98e4290cd402e48bedbb20f. The shared build owner uses the full wordmark in header/footer with accessible home-link names and explicit image dimensions. Existing responsive selectors scale the wordmark without stretching it.
+
+Palette: dark green #1e5e52, burgundy #8c1b53, hover #6d153f and pale berry #f1e3eb. Warning/success colors retain their semantic roles. No text row or new control was added. No demo, contact, hosting or release behavior changed.
+
+Executed: SVG XML parsing (19 full-logo paths / six favicon paths), source safety check rejecting executable/external SVG content, existing npm test (12 pass, zero fail/skip), npm run build:release (16 source assets, 57,042 bytes plus manifest), generated local asset-link checks and git diff --check.
+
+Calculated sRGB contrast: white on burgundy 8.76:1; dark green on paper 7.33:1; burgundy on paper 8.49:1; pale berry on dark green 6.09:1. These are calculated palette checks, not rendered measurements. The two-tone focus treatment retains a light separator on dark backgrounds.
+
+Current Orcha main was re-observed unchanged at efb03acc586c291ae57226ec7806fccfa9239fb2. This small enhancement follows feature.md, verified SHA-256 52279cc4869aa56c9a40efe7c2e136177feb807053783039c3c4e7dfa95170b3; current readable-code and interface-density hashes remain as recorded above. Entry/routing/registry/topic-index/catalog files were reread from the same revision; document blob SHAs: AGENTS 716ef81802d285fe66253ed98119f05500aed5c9, intent-routing fb468718024f73a1668d51438d64d36d6187135b, registry 8d45206dcb487a0025239e98661d5c57f64b75b4, README 81fc817794d4609c66805074df64f28d4f24566c, catalog 5a0e3fb416bcc48be526fa9e05957683e97bed24.
+
+Branding-specific rendered/keyboard checks are not run while the browser remains handed to the owner for account setup. Previous rendered checks describe the prior branding only. Visual placement and 200% zoom remain unverified for this follow-up; no clean rendered-compliance claim is made. No merge, deployment, cloud provisioning or DNS change.

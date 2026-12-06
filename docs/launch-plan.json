@@ -43,6 +43,11 @@
       "id": "D7",
       "status": "owner_stated",
       "decision": "Use contact@step3software.com; domain is managed at Square; select Azure Static Web Apps Free to learn Azure. Standard pricing question is not an upgrade instruction."
+    },
+    {
+      "id": "D8",
+      "status": "owner_stated",
+      "decision": "Use the supplied original Step3Software vector logo and adapt the site palette to its green and burgundy colors."
     }
   ],
   "dependencies": [

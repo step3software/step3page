@@ -1,7 +1,7 @@
 {
   "milestone_id": null,
-  "plan_sha256": "3bdbfffc8a484e2de58c4565f7d6c0c4aa394ec152d3de5ecf7945b772c40249",
-  "base_revision": "8f5b58cc07bd535765bcd6a6e05df9907262143f",
+  "plan_sha256": "6c11990cab4d9b468a74d711ac7cdd45cc601874a4e91a7e2d5f42a96f95b071",
+  "base_revision": "08cee71baff92fba43d9633552992cc2d3ce6a44",
   "implementation_branch": "feat/business-launch",
   "validation_commands": [
     "npm test",
@@ -15,7 +15,8 @@
     "Keep birding outside first release",
     "Verify source, synthetic browser journeys, narrow screens and release assets",
     "Publish feature branch and draft PR; do not merge automatically",
-    "Azure is selected; do not provision AWS or research birding during the initial launch"
+    "Azure is selected; do not provision AWS or research birding during the initial launch",
+    "Branding follow-up: replace temporary wordmark and favicon, align color tokens, preserve all demo logic, contact behavior and release gates."
   ],
   "open_questions": [],
   "file_changes": [
@@ -284,6 +285,16 @@
         "npm test",
         "npm run build:release",
         "Actual Azure validation and deployment pending subscription"
+      ]
+    },
+    {
+      "path": "site/assets/logo.svg",
+      "operation": "create",
+      "implementation": "Wrap the owner-supplied vector fragment as a standalone SVG for shared header/footer branding; retain its artwork and local gradients.",
+      "verification": [
+        "XML and SVG safety validation",
+        "Source path preservation",
+        "Production build and shared-page asset checks"
       ]
     }
   ]
