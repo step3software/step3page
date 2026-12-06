@@ -103,3 +103,13 @@ test('build removes stale generated files and refuses unrelated output directori
     await assert.rejects(() => build({ output: tmpdir() }), /Refuse to replace/);
   } finally { await rm(output, { recursive: true, force: true }); }
 });
+
+test('directory pages resolve the same module with or without a trailing slash', async () => {
+  const origin = 'https://example.test';
+  for (const route of ['/contact', '/demos/reconciliation', '/demos/form-automation']) {
+    const html = await readFile(new URL('../site' + route + '/index.html', import.meta.url), 'utf8');
+    const moduleSource = html.match(/<script type="module" src="([^"]+)"/)[1];
+    assert.equal(new URL(moduleSource, origin + route).pathname, route + '/app.mjs');
+    assert.equal(new URL(moduleSource, origin + route + '/').pathname, route + '/app.mjs');
+  }
+});
