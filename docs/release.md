@@ -10,7 +10,7 @@ Finish Microsoft 365 mailbox setup and verify receiving and replying before anno
 
 ## Infrastructure
 
-infra/azure-static-web-app.json declares one Microsoft.Web/staticSites resource on the Free SKU. It adds no database, API, paid edge service, domain registration or DNS zone. site/staticwebapp.config.json uses trailingSlash: always for directory URL normalization; each interactive page also uses a root-relative module URL so its script does not depend on the visitor typing a trailing slash. No GitHub workflow is auto-generated. The supported resource API version is 2022-09-01, verified against the official reference.
+infra/azure-static-web-app.json declares one Microsoft.Web/staticSites resource on the Free SKU. It adds no database, API, paid edge service, domain registration or DNS zone. site/staticwebapp.config.json uses trailingSlash: auto for directory URL normalization; each interactive page also uses a root-relative module URL so its script does not depend on the visitor typing a trailing slash. No GitHub workflow is auto-generated. The supported resource API version is 2022-09-01, verified against the official reference.
 
 After account setup, verify the selected subscription and resource group before writes. These commands are a release procedure, not evidence of execution:
 
