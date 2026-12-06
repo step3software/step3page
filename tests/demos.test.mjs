@@ -113,3 +113,39 @@ test('directory pages resolve the same module with or without a trailing slash',
     assert.equal(new URL(moduleSource, origin + route + '/').pathname, route + '/app.mjs');
   }
 });
+
+test('reconciliation errors identify only the failing dataset and source row', () => {
+  assert.throws(() => reconcile(sampleJobs, sampleInvoices.replace('250.50', 'invalid')), error => {
+    assert.equal(error.input, 'invoices');
+    assert.equal(error.row, 3);
+    assert.match(error.message, /amount/);
+    return true;
+  });
+  assert.throws(() => reconcile(sampleJobs.replace('275.50', '-1'), sampleInvoices), error => {
+    assert.equal(error.input, 'jobs');
+    assert.equal(error.row, 4);
+    return true;
+  });
+});
+
+test('CSV error context retains source row numbers through blank and multiline records', () => {
+  const jobs = '\njob_id,client,amount\nA,"Two\nlines",10\nB,Example,invalid';
+  assert.throws(() => reconcile(jobs, 'job_id,invoice_id,amount\nA,I-1,10'), error => {
+    assert.equal(error.input, 'jobs');
+    assert.equal(error.row, 5);
+    return true;
+  });
+});
+
+test('schema and duplicate errors retain their dataset and row context', () => {
+  assert.throws(() => reconcile(sampleJobs, 'job_id,amount\nA,10'), error => {
+    assert.equal(error.input, 'invoices');
+    assert.equal(error.row, 1);
+    return true;
+  });
+  assert.throws(() => reconcile(sampleJobs, sampleInvoices + '\nJ-101,INV-201,10'), error => {
+    assert.equal(error.input, 'invoices');
+    assert.equal(error.row, 8);
+    return true;
+  });
+});

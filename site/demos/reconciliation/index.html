@@ -1,6 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spreadsheet reconciliation demo | Step3Software</title><meta name="description" content="Try a working spreadsheet reconciliation demo: find completed jobs without invoices, amount differences and duplicate records."><link rel="canonical" href="https://step3software.com/demos/reconciliation/"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/styles.css"><script type="module" src="/demos/reconciliation/app.mjs"></script></head><body>{{HEADER}}<main id="main" class="wrap demo-page"><a class="breadcrumb" href="/#demos">All demos</a><div class="demo-title"><div><p class="eyebrow">SPREADSHEET RECONCILIATION</p><h1>Done doesn't always<br>mean invoiced.</h1></div><p>Compare two small datasets and find what needs attention. Edit the fictional samples to see the result change.</p></div>
-<div class="demo-toolbar"><span class="tag">Fictional data · USD</span><span>Runs in your browser. No data upload.</span></div>
-<section class="workspace" aria-label="Reconciliation workspace"><div class="editor-grid"><div><label for="jobs">Completed jobs</label><textarea id="jobs" class="csv-input" rows="8" spellcheck="false" aria-describedby="format-note"></textarea></div><div><label for="invoices">Invoices</label><textarea id="invoices" class="csv-input" rows="8" spellcheck="false" aria-describedby="format-note"></textarea></div></div><p class="field-note" id="format-note">CSV format. Keep the column headings; edit the sample rows below them.</p><div class="actions compact"><button id="reconcile">Reconcile samples</button><button class="secondary" id="reset">Reset samples</button></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-<div class="metric-row" id="metrics" aria-label="Reconciliation summary"><div><strong id="job-count">—</strong><span>completed jobs</span></div><div><strong id="attention-count">—</strong><span>items to review</span></div><div><strong id="uninvoiced">—</strong><span>not invoiced</span></div></div>
-<div class="result-heading"><h2>What needs attention</h2><div class="result-actions"><label class="checkbox"><input type="checkbox" id="show-matched"> Show matched jobs</label><button id="download" class="secondary" disabled>Download action list</button></div></div><div class="table-scroll"><table><caption class="sr-only">Completed jobs reconciled with invoice records</caption><thead><tr><th scope="col">Job</th><th scope="col">Client / invoice</th><th scope="col" class="numeric">Job amount</th><th scope="col" class="numeric">Invoiced</th><th scope="col">Result</th><th scope="col">Next action</th></tr></thead><tbody id="results"></tbody></table></div><p class="field-note">“Not invoiced” totals completed jobs with no matching invoice. Multiple invoices and missing jobs require review; they aren't counted as recoverable revenue.</p></section>
-<section class="demo-followup"><div><p class="eyebrow">THE BUSINESS CONNECTION</p><h2>Have spreadsheets<br>that should agree?</h2><p>This small example uses job and invoice IDs. A real solution starts with your source systems, matching rules and review process.</p></div><a class="button" href="/contact/?topic=Spreadsheet%20reconciliation">Discuss a reconciliation workflow</a></section><noscript><p>This interactive demo needs JavaScript. The rest of the site and contact links remain available.</p></noscript></main>{{FOOTER}}</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Spreadsheet reconciliation demo | Step3Software</title>
+  <meta name="description" content="Try a working spreadsheet reconciliation demo: find completed jobs without invoices, amount differences and duplicate records.">
+  <link rel="canonical" href="https://step3software.com/demos/reconciliation/">
+  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/demos/reconciliation/app.mjs"></script>
+</head>
+<body>{{HEADER}}
+<main id="main" class="wrap demo-page">
+  <a class="breadcrumb" href="/#demos">All demos</a>
+  <div class="demo-title"><h1>Find missing invoices</h1><p>Six completed jobs, two missing invoices. Add one sample invoice to see the result change.</p></div>
+  <div class="demo-toolbar"><span class="tag">Fictional data · USD</span><span>Runs in your browser. No data upload.</span></div>
+  <section class="workspace" aria-label="Reconciliation workspace">
+    <div class="metric-row" id="metrics" aria-label="Reconciliation summary">
+      <div><strong id="job-count">—</strong><span>completed jobs</span></div>
+      <div><strong id="attention-count">—</strong><span>items to review</span></div>
+      <div><strong id="uninvoiced">—</strong><span>not invoiced</span></div>
+    </div>
+    <div class="actions compact scenario-actions"><button id="add-invoice">Add $320 sample invoice</button><button class="secondary" id="reset">Reset samples</button></div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    <div class="result-heading"><h2>What needs attention</h2><div class="result-actions"><label class="checkbox"><input type="checkbox" id="show-matched"> Show matched jobs</label><button id="download" class="secondary" disabled>Download action list</button></div></div>
+    <div class="table-scroll reconciliation-table" tabindex="0" aria-label="Reconciliation results">
+      <table><caption class="sr-only">Completed jobs reconciled with invoice records</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Client / invoice</th><th scope="col" class="numeric">Job amount</th><th scope="col" class="numeric">Invoiced</th><th scope="col">Result</th><th scope="col">Next action</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <ul class="result-cards" id="result-cards" aria-label="Reconciliation results"></ul>
+    <p class="field-note">“Not invoiced” totals completed jobs with no matching invoice. Duplicate invoices and missing jobs need review; they aren't counted as recoverable revenue.</p>
+    <details class="sample-editor" id="sample-editor">
+      <summary>Edit sample CSV</summary>
+      <p class="field-note" id="format-note">Keep the column headings. Error row numbers refer to the original CSV lines, including the headings.</p>
+      <div class="editor-grid">
+        <div><label for="jobs">Completed jobs</label><textarea id="jobs" class="csv-input" rows="8" spellcheck="false" aria-describedby="format-note jobs-error"></textarea><span class="editor-error" id="jobs-error"></span></div>
+        <div><label for="invoices">Invoices</label><textarea id="invoices" class="csv-input" rows="8" spellcheck="false" aria-describedby="format-note invoices-error"></textarea><span class="editor-error" id="invoices-error"></span></div>
+      </div>
+      <div class="actions compact"><button id="reconcile">Reconcile edited samples</button></div>
+    </details>
+  </section>
+  <section class="demo-followup"><div><p class="eyebrow">THE BUSINESS CONNECTION</p><h2>Have spreadsheets<br>that should agree?</h2><p>A real solution starts with your source systems, matching rules and review process.</p></div><a class="button" href="/contact/?topic=Spreadsheet%20reconciliation">Discuss a reconciliation workflow</a></section>
+  <noscript><p>This demo needs JavaScript. The rest of the site and contact links remain available.</p></noscript>
+</main>{{FOOTER}}
+</body></html>

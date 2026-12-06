@@ -20,8 +20,8 @@ Open http://127.0.0.1:4173. The build resolves common page navigation and writes
 | --- | --- | --- |
 | Site copy and layout | site/index.html, site/styles.css | Render desktop and narrow views |
 | Original brand assets | site/assets/logo.svg, site/assets/mark.svg; shared markup in scripts/build.mjs | SVG validation and production asset links |
-| CSV intake, exact amounts and matching | site/lib/reconciliation.mjs | npm test |
-| Reconciliation UI and CSV download | site/demos/reconciliation/app.mjs | Edit, reconcile, error, reset, download |
+| CSV intake, source-row errors, exact amounts and matching | site/lib/reconciliation.mjs | npm test |
+| Reconciliation UI and CSV download | site/demos/reconciliation/app.mjs | Add sample invoice, edit/error/focus, reset, mobile results, download |
 | Form mappings and validation | site/lib/automation.mjs | npm test |
 | Simulated portal state | site/demos/form-automation/app.mjs | Preview, fill, stale edit, invalid, reset |
 | Contact destination | site/site-config.json | Draft recipient and direct mail link |

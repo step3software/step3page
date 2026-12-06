@@ -5,7 +5,7 @@ let prepared = null;
 function clearErrors() { for (const key of keys) { get(key + '-error').textContent = ''; get(key).removeAttribute('aria-invalid'); } }
 function clearPreview(message) {
   prepared = null; fill.disabled = true;
-  const row = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 3; td.textContent = message; row.append(td); get('mapping-results').replaceChildren(row);
+  const row = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 2; td.textContent = message; row.append(td); get('mapping-results').replaceChildren(row);
 }
 form.addEventListener('input', () => { clearPreview('Source changed. Preview mapping again before filling.'); feedback.textContent = 'Source changed. The mock portal has not been updated.'; feedback.className = 'feedback'; });
 form.addEventListener('submit', event => {
@@ -20,7 +20,7 @@ form.addEventListener('submit', event => {
   prepared = result; get('mapping-results').replaceChildren();
   for (const row of result.rows) {
     const tr = document.createElement('tr');
-    for (const value of [row.label, row.value, row.label]) { const td = document.createElement('td'); td.textContent = value; tr.append(td); }
+    for (const value of [row.label, row.value]) { const td = document.createElement('td'); td.textContent = value; tr.append(td); }
     get('mapping-results').append(tr);
   }
   fill.disabled = false; feedback.className = 'feedback'; feedback.textContent = '6 fields are ready. Review the values, then fill the mock form.';
@@ -28,13 +28,13 @@ form.addEventListener('submit', event => {
 fill.addEventListener('click', () => {
   if (!prepared) return;
   for (const key of keys) get('target-' + key).value = prepared.values[key];
-  get('target-status').textContent = '6 fields populated. This is a simulation; no employee was created.';
+  get('target-status').textContent = '6 fields filled. Nothing was submitted.';
   feedback.textContent = 'Mock form filled. No data was sent or submitted.'; fill.disabled = true;
 });
 function reset() {
   for (const key of keys) { get(key).value = example[key]; get('target-' + key).value = ''; }
   clearErrors(); clearPreview('Preview mapping to review the values before filling.');
-  get('target-status').textContent = 'The mock portal is empty. Preview the mapping first.';
+  get('target-status').textContent = 'The example portal is empty.';
   feedback.textContent = ''; feedback.className = 'feedback';
 }
 get('reset').addEventListener('click', reset); reset();
