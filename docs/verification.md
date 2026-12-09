@@ -1,3 +1,130 @@
+# Microsoftware product pivot — 2026-12-08
+
+Feature delivery on `feat/microsoftware-product`, from verified `master`
+`6bb58d277f7fe0136c4291b0ee7a2235c328d670`. The owner authorized the product pivot
+and implementation in this conversation. [Current product scope](product-offer.md)
+owns the levels and prepared file set. Initial launch evidence below is historical.
+The independent dirty `feat/profit-landing` checkout and open PR #4 were preserved.
+PR #4's unmerged demo/accessibility fixes are not included or claimed here.
+
+## User outcome and executed checks
+
+A prospective customer can identify custom microsoftware, compare Basic/Moderate/
+Complex, try the fictional examples and draft a request with the selected level
+and app type. Basic means requirements fit a form; higher levels need more of
+Phillip's time and cost more. Prices and delivery promises were not invented.
+
+Windows, Node.js 24.22.1:
+
+- `npm test`: 16 passed, zero failures/skips. Three new contact regressions exercise
+  the actual adapter with a synthetic DOM: level/example allowlists; exact decoded
+  recipient, subject and body with Unicode/punctuation/newlines; whitespace-only
+  required fields, retained drafts, correction and optional inputs.
+- `npm run build:release`: passed; 17 static assets, 62,460 bytes, plus the release
+  manifest. Existing build checks cover resource links, template expansion, hashing,
+  cleanup and the manual/master-only Azure Free deployment boundary.
+- `git diff --check`: passed. Demo domain modules, original brand assets, contact
+  configuration, hosting and workflows are unchanged.
+- RC-01/03/07/08 trace: README → contact HTML/app.mjs → explicit fields, validation
+  and encoded mailto effect → `node --test tests/contact.test.mjs`. Product scope
+  and docs index locate the changed owners. No new dependency or data store.
+
+## Rendered synthetic evidence
+
+Local built preview, Chrome extension browser. Homepage inspected at 320, 390,
+768, 1024 and 1440 CSS px. Requirements form inspected at 320, 390, 768 and 1440.
+Document widths were respectively 305/375/753/1009/1425 px: no page overflow.
+Comparison becomes a vertical sequence below 760px. All six request controls have
+visible associated labels; long names and descriptions remain within their fields.
+Desktop/mobile screenshots were inspected for hierarchy, wrapping and action access.
+
+Matched original release/new preview measurements (document coordinates):
+
+| Viewport | Header before → after | Homepage action top before → after |
+| --- | --- | --- |
+| 390×844 | 148.52 → 148.52 px | 478.68 → 478.68 px |
+| 1440×1000 | 88.67 → 88.67 px | 622.94 → 545.80 px |
+
+The primary homepage action is in the initial viewport at both targets. A visitor
+can reach the comparison in one action and the requirements page in a second.
+Basic, Moderate and Complex links select the correct level. Both homepage example
+links and each demo's follow-up select the correct app type. No network form
+submission or persistent request storage was introduced.
+
+Requirements interaction: empty submission focuses the name; whitespace-only
+name receives a corrective message and retains the other values. Tab from the
+last textarea reaches the submit button, Enter executes the handler and the status
+reports only that an email draft was requested. All values remain in place. The
+visible direct email link is the recovery path when the mail client does not open.
+The synthetic tests verify the complete encoded draft. No email was sent; native
+mail-client opening and mailbox delivery remain unverified.
+
+ID-05 at 320px, with a 100-character name and long description: submit document
+y=1607.8125 before and after success. The following note is y=1758.84375 before and
+1758.86462 after, a 0.021px rounding difference. Reserved feedback height is
+90.10/90.13px. Readable status text adds no meaningful control displacement.
+
+Demo regression at 390px: reconciliation starts at $560/five review items; adding
+the J-102 invoice and pressing Enter produces $240/four. Invalid money disables
+export; Reset restores the original sample. Form Preview and Fill work with Enter
+and populate Taylor; blank first name exposes invalid state and focuses that input;
+Reset restores the example. Both demos reflow without page overflow and their new
+request links carry the correct app type. Captured browser error logs were empty.
+
+## Text and scope dispositions
+
+ID-01/02: the three levels replace four consulting services in the existing section.
+The level summary and effort line support the comparison decision; optional help
+would hide the central difference. Existing hero/process/experience/footer copy
+was reused and shortened. Example request links give a direct path to the app they
+illustrate. The new request labels capture actual specification data (name, task,
+inputs, result/rules) and reuse the original contact builder. Omission or tooltips
+would remove required context or field identification. Privacy and mail-app notes
+reuse existing note positions. No additional promotional section was added.
+
+These are local rendered and synthetic checks, not a user study, screen-reader
+audit, cross-browser certification or production release. Forced colors, other
+engines/devices and real email delivery were not tested. Browser zoom is not a
+delivery gate under current Orcha policy. Historical issues documented for master
+remain owned by PR #4. No merge, deployment, DNS update or activation occurred.
+
+## Standards provenance for this run
+
+Current Orcha `main` freshly resolved to
+`efb03acc586c291ae57226ec7806fccfa9239fb2`. Catalog document digests were computed
+from the complete fetched UTF-8 text and matched the corresponding catalog entries.
+This is an evidence snapshot, not a consumer version pin or standards-adoption gate.
+The project is resolved from the existing local release receipt and verified Git
+remote (`step3software/step3page`); it has no entry/alias/source override in the
+current registry. Local AGENTS selects `master`. No nested instructions, repository
+manifest or installed custom writer protocol is declared in the selected source.
+The dedicated worktree/branch isolates this writer; no other branch was modified.
+
+Project document Git blob hashes at the selected source:
+
+| Document | Git blob SHA-1 |
+| --- | --- |
+| AGENTS.md | ee210181557e06b99b6d99548adfd3b76a91f876 |
+| README.md | e0849a3366aae4cc55da134fe422e1b5baa2405e |
+| docs/README.md | 1e5eb289172ce54bce355fc2be67d3d134eae848 |
+| docs/launch-plan.json | 66a678f9c2408ce9e4134ed2a58903bb64a751e0 |
+| docs/preparation.json | b2874df24bfc7523c4a285976854a1f3bbf7ae4f |
+
+| Orcha document | SHA-256 |
+| --- | --- |
+| AGENTS.md | 5ef1430ad42630c2168de888130d9b79c52de6238266d24a65567f6932fd927c |
+| docs/agent-workflows/intent-routing.md | c4ff18bc2384906226de0221efeeb738eb7328ff288e8e87e1bb79ac0728ebc0 |
+| config/repositories.json | 0b4072673f5de829c2d40336e4bae46c36bf11e9840fb47fca37a2c50dc19d82 |
+| README.md | c0dee1151e0b9cdbd261d50a8bcfe7e1cba01051617bb99a0eaccc9c60930648 |
+| standards/catalog.json | 074b938595538af07e7d0e2f09f78c30719e924202ffea3433c37ce9006b03cd |
+| docs/agent-workflows/feature.md | 52279cc4869aa56c9a40efe7c2e136177feb807053783039c3c4e7dfa95170b3 |
+| docs/standards/readable-code.md | fdd9cb4cf7af821d5a3ab5267020b7ce2b8ee93e76cc419ecc436e478655e58e |
+| docs/standards/interface-density.md | 7c5f172c947a6d1fd8f7e27627c6f4d96623f6727c7cb10089d1c5984739e31a |
+| docs/pr-development-coordination.md | 348729670d7a9ee4b4e536dc6f4a4a4273fb29f0c3e91c5cfc363d73e4c2a849 |
+| docs/development-workflow.md | d2d74aea00b3ee1f6393ffe427732b0df19292772cacec0fb652285b746964a3 |
+
+Tested release-manifest SHA-256: fcb49713e4172fd1a091dae331d1108c5c17c15c960f84a07df6c069143f8c30.
+
 # Initial release evidence
 
 ## Source and scope
