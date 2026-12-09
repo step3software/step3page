@@ -121,3 +121,61 @@ The bounded release correction is covered by the owner's review/fix/merge/deploy
 Follow-up run 47599979728 succeeded for merge ca848ab55650eedb6cf1145af02b696fb5ab5c77, but hosted browser verification rejected it: trailingSlash: always redirected .mjs and .json file URLs as well as directories. Although /demos/reconciliation redirected correctly, its metrics stayed uninitialized. HTTP inspection showed /demos/reconciliation/app.mjs -> /demos/reconciliation/app.mjs/ and /lib/reconciliation.mjs -> /lib/reconciliation.mjs/, changing relative-import bases. This is confirmed F2 (P1), introduced by the preceding release correction; no successful demo-release claim is made for that run.
 
 Set trailingSlash: auto instead, following the same official Microsoft configuration reference: directory URLs normalize to a trailing slash, while file URLs retain their file form. Keep root-relative page scripts. The failed/old artifacts remain retained for provenance, not as recommended healthy rollbacks. A complete release is verified only after actual module responses, all manifest hashes, both browser demo journeys and directory redirects pass together. No further UI, business logic, workflow permission, paid-tier, mail or DNS changes. Source review is bounded to the one config value and corresponding release evidence; previous focused tests remain applicable, with a fresh build/test run and actual hosted checks required.
+
+
+## Profit-meme landing page — December 8, 2026
+
+Owner request: design a landing page around “Step 1 Have idea / Step 2 ??? / Step 3 Profit!” and the promise of getting a visitor to Step 3. This is an explicitly authorized bounded homepage feature, routed through the small-feature procedure. It does not authorize merge, production deployment, DNS, service activation or changes to demo decisions.
+
+Repository: step3software/step3page, canonical source master at 6bb58d277f7fe0136c4291b0ee7a2235c328d670. The current Orcha registry contains no entry for this project; the existing local release, prior design report, GitHub repository and PR #4 identify it unambiguously. New owned branch feat/profit-landing is isolated in its dedicated .worktrees/profit-landing checkout under C:/Users/PhillipCurry/projects/codex/step3software. Other branches/worktrees remain owned by their existing sessions. No custom coordination protocol is declared by this project. No activation or target-branch writer claim is inferred.
+
+Prior work: read .design/review-report.md and the current GitHub PR #4 (head 3f07f6ed3188cea7ae95ac384af92522f2387e5f, base master). That PR remains separate, unmerged and undeployed. Its corrected demo flows are not part of this branch's master baseline; combine its corrections intentionally during later integration rather than dropping them. This change only loads landing.css on the homepage, leaving all operational-page source and shared styles unchanged.
+
+User task/start: a prospective small-business customer lands on the homepage with an idea or workflow problem and needs to understand the service and choose a next step. Success: recognize the three-step joke, understand that Step3Software builds the missing middle, and open either the real contact page or a working fictional-data demo. The hero carries the category, audience and primary contact action. The three steps are an ordered list; decorative SVGs are hidden from accessibility APIs. Original green/burgundy branding and logo remain.
+
+Implementation and readability: README → homepage composition → site/index.html and site/landing.css → existing contact/demo routes; npm test independently verifies domain behavior and local build references. New CSS is a separate, readable homepage owner and introduces no dependency, runtime script, network integration, invented testimonial, customer logo, measured savings or financial guarantee.
+
+Text/space disposition (ID-01/02/04): the new step labels and short asides are the requested marketing narrative; the circled question marks and missing-middle annotation explain the offer visually. They replace the prior invoice illustration rather than add a second hero. The former founder note is reused in the compact expertise strip; category/audience use the existing lead area; service headings/descriptions reuse the existing four service rows. The new closing heading replaces the existing closing pitch. Its email link supplies a direct alternative to contact navigation using the existing configured destination. Optional mechanics/tooltips would obscure this reading surface and add unnecessary interaction. Existing fictional-demo disclosure, founder background and engagement explanation remain. No temporary messages or operational rows are added, so ID-05 is not implicated by this homepage change.
+
+Executed automated checks: Node 24.22.1; npm test passed all 13 existing tests (0 failed/skipped), including exact-money/CSV/mapping expectations and complete build-link/manifest checks. npm run build:release produced 17 static files, 67,259 bytes plus the manifest. git diff --check passed. New layout/copy is reversible and browser-verified; no implementation-mirroring text-presence test was added.
+
+Rendered Chromium/IAB checks at localhost http://127.0.0.1:4193 with the existing production CSP:
+
+| Viewport | Document width | Header height | Primary CTA y / height |
+| --- | --- | --- | --- |
+| 1440 × 900 | 1425px | 88.67px | 634.51 / 52.93px |
+| 1024 × 900 | 1009px | 88.67px | 540.42 / 52.93px |
+| 768 × 900 | 753px | 88.67px | 543.19 / 52.93px |
+| 390 × 900 | 375px | 155.85px | 569.17 / 52.93px |
+| 320 × 900 | 305px | 155.85px | 589.96 / 52.93px |
+
+No whole-page overflow or main descendant extending beyond the viewport was observed. The primary action fits the first 844px viewport even at 320px; the staircase becomes a readable block below the pitch on narrow screens. Reviewed desktop full-page and 320/768px screenshots for hierarchy, line composition, alignment and all three steps. Navigation remains readable and the keyboard focus ring is visible (burgundy outline, approximately 2.67 CSS px in the observed engine). One h1, ordered steps, original skip link and decorative SVG semantics were inspected. Browser viewport override was reset after checks.
+
+Observed journey: hero “Tell me your idea” opens /contact/ with contact@step3software.com, and contact loads no homepage stylesheet. Secondary hero link reaches #demos; both demo links open their correct routes. At desktop, reconciliation starts with 6 jobs/5 review items/$560.00; invalid invoice amount preserves the edit and previous results and disables export; Reset restores the sample; Enter triggers reconcile at 390px with no page overflow. Form demo at 390px: keyboard Enter previews then fills all six fictional fields; reset works; blank first name blocks fill and focuses only that field. Both demos retain their baseline behavior and load no landing.css. No live email, records or provider requests were sent. Captured browser console errors were empty.
+
+Failure/recovery: homepage has ordinary native links and no submitted form or transient state; normal browser Back returns from contact/demos. Existing demo invalid/stale/reset states were exercised as above. Network/host unavailability remains browser-native rather than a new fake application state. Initial sandbox preview was unreachable; restarting the same local-only server with approved host access returned HTTP 200 and allowed successful browser verification.
+
+Limits: this is synthetic Chromium/IAB verification, not a screen-reader audit, cross-engine/device or live-provider check. Actual browser zoom, forced-colors and mailbox delivery were not tested. Zoom is not a delivery gate under the current shared development contract. No production publication occurred. Existing PR #4's operational design corrections remain a separate review/integration dependency.
+
+Shared Orcha main was freshly observed at efb03acc586c291ae57226ec7806fccfa9239fb2. Exact UTF-8 document SHA-256 values were computed from that immutable revision and selected catalog hashes match. TypeScript/React, milestones, data migration, runtime activation and static hosting procedures do not apply to this HTML/CSS feature. The retained default-off portions of coordination are not startup requirements.
+
+| Orcha document | SHA-256 |
+| --- | --- |
+| docs/pr-development-coordination.md | `348729670d7a9ee4b4e536dc6f4a4a4273fb29f0c3e91c5cfc363d73e4c2a849` |
+| docs/development-workflow.md | `d2d74aea00b3ee1f6393ffe427732b0df19292772cacec0fb652285b746964a3` |
+| AGENTS.md | `5ef1430ad42630c2168de888130d9b79c52de6238266d24a65567f6932fd927c` |
+| docs/agent-workflows/intent-routing.md | `c4ff18bc2384906226de0221efeeb738eb7328ff288e8e87e1bb79ac0728ebc0` |
+| docs/agent-workflows/feature.md | `52279cc4869aa56c9a40efe7c2e136177feb807053783039c3c4e7dfa95170b3` |
+| docs/standards/readable-code.md | `fdd9cb4cf7af821d5a3ab5267020b7ce2b8ee93e76cc419ecc436e478655e58e` |
+| docs/standards/interface-density.md | `7c5f172c947a6d1fd8f7e27627c6f4d96623f6727c7cb10089d1c5984739e31a` |
+| README.md | `c0dee1151e0b9cdbd261d50a8bcfe7e1cba01051617bb99a0eaccc9c60930648` |
+| config/repositories.json | `0b4072673f5de829c2d40336e4bae46c36bf11e9840fb47fca37a2c50dc19d82` |
+| standards/catalog.json | `074b938595538af07e7d0e2f09f78c30719e924202ffea3433c37ce9006b03cd` |
+
+| Project contract at selected source | SHA-256 |
+| --- | --- |
+| AGENTS.md | `87e9ff7fadad97a591343fc712b8e6cd550df76452ced65d0caa8f524e1b281b` |
+| docs/README.md | `d3141ef28335f43bb1073d2bfc945a39ff60ee1a0c16707861d07424bf8ff938` |
+| docs/launch-plan.json | `913531314be3beb2a8de2cc8d74539fd0382c3073268e177cd9470a305ee0e7e` |
+| docs/preparation.json | `c14acbbe4823968170b5ae20930f8c7c64a4cb3fed0d477c8babe53652c38a82` |
+| docs/release.md | `ef2af498f2d14993e7b5607663c5e089194d589c0add523d32f4f8a2d467a8c4` |

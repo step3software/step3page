@@ -18,7 +18,8 @@ Open http://127.0.0.1:4173. The build resolves common page navigation and writes
 
 | Responsibility | Owner | Focused check |
 | --- | --- | --- |
-| Site copy and layout | site/index.html, site/styles.css | Render desktop and narrow views |
+| Homepage copy and composition | site/index.html, site/landing.css | Render desktop and narrow views; follow contact and demo links |
+| Shared page and demo layout | site/styles.css | Render desktop and narrow views |
 | Original brand assets | site/assets/logo.svg, site/assets/mark.svg; shared markup in scripts/build.mjs | SVG validation and production asset links |
 | CSV intake, exact amounts and matching | site/lib/reconciliation.mjs | npm test |
 | Reconciliation UI and CSV download | site/demos/reconciliation/app.mjs | Edit, reconcile, error, reset, download |
