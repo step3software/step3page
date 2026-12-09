@@ -1,0 +1,44 @@
+/* Product comparison and request form; shared demo styles stay in styles.css. */
+.product-hero { gap: 64px; }
+.product-hero h1 { font-size: clamp(3rem, 5.2vw, 4.6rem); }
+.product-hero .hero-art { transform: none; }
+.product-hero .hero-art h2 { font-size: clamp(1.65rem, 2.5vw, 2.2rem); }
+.level-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.app-level { display: flex; flex-direction: column; padding: 32px; background: #fff; }
+.app-level + .app-level { border-left: 1px solid var(--line); }
+.basic-level { background: var(--surface); }
+.app-level .eyebrow { font-size: .65rem; margin-bottom: 20px; }
+.app-level h3 { font-size: 2rem; margin-bottom: 20px; }
+.app-level p { font-size: .95rem; }
+.app-level .level-summary { color: var(--ink); font-weight: 600; }
+.app-level .level-effort { margin-top: auto; padding-top: 12px; font-size: .85rem; color: var(--brand-green); }
+.app-level > a { align-self: flex-start; margin-top: 8px; }
+.app-level > .text-link { min-height: 46px; display: inline-flex; align-items: center; }
+.app-request { display: block; width: fit-content; margin-top: 14px; font-size: .85rem; color: var(--brand-green); }
+.app-request-page { gap: 64px; align-items: start; }
+.app-request-page h1 { font-size: clamp(2.7rem, 4.6vw, 4.2rem); }
+.app-request-page .contact-copy .lead { max-width: 430px; }
+.app-request-page .contact-builder h2 { margin-bottom: 20px; }
+.app-request-page input, .app-request-page textarea, .app-request-page select { border-color: #70877d; margin-bottom: 20px; }
+.app-request-page textarea { min-height: 110px; }
+.app-request-page .field-note { margin-top: 0; }
+.app-request-page .feedback { min-height: 4.8em; margin-bottom: 0; }
+@media (min-width: 1440px) { .product-hero { gap: 80px; padding-block: 88px 96px; } }
+@media (max-width: 1050px) {
+  .product-hero { gap: 36px; }
+  .app-level { padding: 24px; }
+  .app-level h3 { font-size: 1.7rem; }
+  .app-request-page { gap: 40px; }
+}
+@media (max-width: 760px) {
+  .product-hero { gap: 36px; }
+  .product-hero h1 { font-size: clamp(2.7rem, 9vw, 4rem); }
+  .level-grid { grid-template-columns: 1fr; }
+  .app-level { padding: 28px; }
+  .app-level + .app-level { border-left: 0; border-top: 1px solid var(--line); }
+  .app-level .eyebrow { margin-bottom: 12px; }
+  .app-level h3 { margin-bottom: 16px; }
+  .app-level .level-effort { padding-top: 0; margin-bottom: 12px; }
+  .app-request-page { gap: 28px; }
+  .app-request-page .feedback { min-height: 6.4em; }
+}

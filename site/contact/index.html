@@ -1,1 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Talk about your workflow | Step3Software</title><meta name="description" content="Contact Phillip Curry at Step3Software about practical AI, automation, custom software or technology leadership."><link rel="canonical" href="https://step3software.com/contact/"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/styles.css"><script type="module" src="/contact/app.mjs"></script></head><body>{{HEADER}}<main id="main" class="wrap contact-page"><div class="contact-copy"><p class="eyebrow">START A CONVERSATION</p><h1>What's getting<br>in your way?</h1><p class="lead">Tell me about the work, the tools you use and where things get stuck. We'll start there.</p><a class="contact-email" href="mailto:{{EMAIL}}">{{EMAIL}}</a><p class="field-note">Work directly with Phillip Curry.</p></div><section class="workspace contact-builder"><h2>A starting point for your email</h2><form id="contact-form"><label for="topic">What would you like help with?</label><select id="topic" name="topic"><option>Workflow automation</option><option>Spreadsheet reconciliation</option><option>Custom software</option><option>Practical AI</option><option>Technology leadership</option><option>Something else</option></select><label for="context">Tell me a little about it</label><textarea id="context" rows="6" maxlength="1800" required placeholder="We use… The part that takes too much time is…"></textarea><p class="field-note">No need for a full specification. Please leave out passwords and private customer or patient details.</p><button type="submit">Open email draft</button><p class="feedback" id="feedback" role="status"></p></form><p class="field-note">Opens your email app. Nothing is submitted through this website.</p></section></main>{{FOOTER}}</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Describe your micro app | Step3Software</title>
+  <meta name="description" content="Specify a Basic App or start a conversation about a Moderate or Complex micro application. Tell Step3Software what your app should do.">
+  <link rel="canonical" href="https://step3software.com/contact/">
+  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/products.css">
+  <script type="module" src="/contact/app.mjs"></script>
+</head>
+<body>{{HEADER}}<main id="main" class="wrap contact-page app-request-page">
+  <div class="contact-copy">
+    <p class="eyebrow">YOUR MICRO APP STARTS HERE</p><h1>What should<br>your app do?</h1>
+    <p class="lead">For a Basic App, capture the requirements in this form. For a Moderate or Complex App, tell me what you know and we'll work through the details together.</p>
+    <a class="contact-email" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+    <p class="field-note">Work directly with Phillip Curry. Scope and price are confirmed before building.</p>
+  </div>
+  <section class="workspace contact-builder" aria-labelledby="request-title">
+    <h2 id="request-title">Describe your app</h2>
+    <form id="contact-form">
+      <label for="topic">App level</label>
+      <select id="topic" name="topic"><option>Basic App</option><option>Moderate App</option><option>Complex App</option><option>Help me choose</option></select>
+      <label for="app-type">Type of app</label>
+      <select id="app-type" name="app-type"><option>Reporting app</option><option>Spreadsheet reconciliation</option><option>Form automation</option><option>Other micro app</option></select>
+      <label for="app-name">Give your app a short name</label>
+      <input id="app-name" name="app-name" maxlength="100" required placeholder="Weekly sales report">
+      <label for="context">What job should it do?</label>
+      <textarea id="context" name="context" rows="3" maxlength="600" required placeholder="Each week, compare sales with our targets and flag the gaps."></textarea>
+      <label for="inputs">What information goes in? (optional)</label>
+      <textarea id="inputs" name="inputs" rows="3" maxlength="500" placeholder="A sales CSV and a spreadsheet of targets, matched by product code."></textarea>
+      <label for="outcome">What result do you need, and what rules should it follow?</label>
+      <textarea id="outcome" name="outcome" rows="3" maxlength="600" required placeholder="An exportable report showing sales and target by product. Flag anything below target."></textarea>
+      <p class="field-note">Describe the data; leave out passwords and private customer or patient details.</p>
+      <button type="submit">Open app request email</button>
+      <p class="feedback" id="feedback" role="status"></p>
+    </form>
+    <p class="field-note">Opens a draft in your email app. Nothing is submitted through this website.</p>
+  </section>
+</main>{{FOOTER}}</body></html>
