@@ -272,3 +272,7 @@ Revised only the CTO section of the page. Verified with npm test (16 passed), np
 ## AI-assisted microsoftware positioning
 
 Ran npm test (16 passed), npm run build:release (17 files), and git diff --check. Local Edge at 320, 390, 768, 1024 and 1440 pixels verified the two-line headline, visible app action, no horizontal page overflow, invoice demo total ($560.00 in fictional data), Help me choose and Basic App routing, and separate CTO section and inquiry address. Keyboard success, invalid input and reset for both demos at 320 and 1440. Reviewed desktop and phone layouts. Local checks only. No deployment or email sent.
+
+## Opportunity discovery
+
+npm test passed all 18 tests. npm run build:release generated 20 files. git diff --check passed. Local Edge at widths 320, 390, 768, 1024 and 1440 exercised empty selection, keyboard task choice, invalid and optional estimates, sorting and annualization, editing, reset, five-task selection, no horizontal overflow, prefilled reconciliation request, invalid task fallback, Basic App, Help me choose and Fractional CTO navigation. Checked that estimates were absent from the handoff URL. At 320 and 1440, both demos passed keyboard success, invalid input and reset checks. Reviewed desktop and narrow screenshots. No email sent or deployment.

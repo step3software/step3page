@@ -2,6 +2,8 @@
 
 Website for custom microsoftware and fractional CTO services at step3software.com, with Basic, Moderate and Complex app levels and two working browser-local examples. [Product scope](docs/product-offer.md) defines the levels and request flow.
 
+Visitors can compare recurring administrative work in the [opportunity finder](docs/product-offer.md) and open a suggested micro app brief without sharing staff hours.
+
 ## Run locally
 
 Use Node.js 24; no package installation or runtime dependencies are required.
