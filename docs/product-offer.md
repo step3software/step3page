@@ -1,8 +1,10 @@
 # Microsoftware product offer
 
+The headline “All the efficiency. None of the slop.” introduces AI-assisted development. The invoice preview shows fictional unbilled jobs from the browser demo. Explain where exact rules work and where AI suggestions merit staff review. Keep all three product levels, the working demos and the Help me choose path.
+
 Custom micro apps lead the homepage and navigation. After the app request, a standalone Fractional CTO section offers hands-on administrative automation. Phillip identifies opportunities and implements them personally for equity or another negotiated arrangement. His consulting and clinic experience and payroll workflow illustrate the work. The inquiry link uses the configured email with a prefilled subject, independent of the app requirements form.
 
-The owner requested a pivot from consulting to custom-built micro applications.
+The initial product release followed a pivot from consulting to custom-built micro applications.
 This is a bounded website feature, authorized by “Make that change” on 2026-12-08;
 the initial launch plan and preparation remain historical release evidence.
 

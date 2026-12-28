@@ -268,3 +268,7 @@ Ran npm test (16 passed), npm run build:release (17 files) and git diff --check.
 ## Fractional CTO copy review
 
 Revised only the CTO section of the page. Verified with npm test (16 passed), npm run build:release (17 files), git diff --check and local headless Edge at 320, 390, 768, 1024 and 1440 CSS pixels. Checked the primary headline, demo link, keyboard app selection, Basic App preselection, CTO target, mailto and width. Both demos passed keyboard success, invalid input and reset checks at 320 and 1440. Reviewed the desktop CTO screenshot. No email or deployment.
+
+## AI-assisted microsoftware positioning
+
+Ran npm test (16 passed), npm run build:release (17 files), and git diff --check. Local Edge at 320, 390, 768, 1024 and 1440 pixels verified the two-line headline, visible app action, no horizontal page overflow, invoice demo total ($560.00 in fictional data), Help me choose and Basic App routing, and separate CTO section and inquiry address. Keyboard success, invalid input and reset for both demos at 320 and 1440. Reviewed desktop and phone layouts. Local checks only. No deployment or email sent.
