@@ -1,16 +1,10 @@
-# Microsoftware product offer
+# Business automation
 
-The headline “All the efficiency. None of the slop.” introduces AI-assisted development. The primary action now opens an adaptive business assessment. The invoice example remains in the demo section.
+The assessment leads. Show the work customers can stop doing by hand with billing, payroll and reporting examples. Keep software size and complexity out of customer decisions. The contact form asks about the current task, tools and desired change. Fractional CTO remains a separate leadership and implementation service.
 
-## Opportunity discovery
+See [assessment](assessment.md) for discovery and delivery.
 
-Visitors describe how their organization works. The [assessment](assessment.md) provides a local preview followed by an email-gated report and workflow-specific micro app requests. The original implementation boundaries below describe the earlier product release.
-
-## Product paths
-
-Explain where exact rules work and where AI suggestions merit staff review. Keep all three product levels, the working demos and the Help me choose path.
-
-Custom micro apps lead the homepage and navigation. After the app request, a standalone Fractional CTO section offers hands-on administrative automation. Phillip identifies opportunities and implements them personally for equity or another negotiated arrangement. His consulting and clinic experience and payroll workflow illustrate the work. The inquiry link uses the configured email with a prefilled subject, independent of the app requirements form.
+## Historical product scope (superseded positioning)
 
 The initial product release followed a pivot from consulting to custom-built micro applications.
 This is a bounded website feature, authorized by “Make that change” on 2026-12-08;

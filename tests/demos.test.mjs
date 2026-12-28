@@ -66,6 +66,7 @@ test('production build resolves templates, links every local resource and produc
     for (const item of manifest.filter(x => x.path.endsWith('.html'))) {
       const html = await readFile(join(output, item.path), 'utf8');
       assert.ok(html.includes('href="/#fractional-cto"'));
+      assert.doesNotMatch(html.replace(/<[^>]*>/g," "), /\bapps?\b|microsoftware/i);
       assert.doesNotMatch(html, /{{[A-Z_]+}}/); assert.match(html, /<main id="main"/);
       assert.match(html, /contact@step3software.com/); assert.doesNotMatch(html, /birding|knowledge-assistant/i);
       for (const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
@@ -78,14 +79,14 @@ test('production build resolves templates, links every local resource and produc
     assert.ok(homepage.includes('id="discovery"'));
     assert.ok(paths.has('discovery.mjs') && paths.has('contact/discovery.mjs') && paths.has('lib/discovery.mjs'));
     assert.ok(homepage.includes('$' + (sample.notInvoiced / 100).toFixed(2)));
-    assert.ok(homepage.includes('href="/contact/?topic=Help%20me%20choose"'));
+    assert.ok(homepage.includes('href="/contact/"'));
     const cto = homepage.match(/<section [^>]*id="fractional-cto"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(cto);
     assert.match(cto, /equity in your business/);
     assert.doesNotMatch(cto, /micro app|app level|\/contact\//i);
     assert.ok(homepage.includes('<h1>All the efficiency.<br><em>None of the slop.</em></h1>'));
     assert.ok(homepage.includes('id="find-tasks">Start my assessment'));
-    assert.ok(homepage.includes('href="#apps">Explore micro apps'));
+    assert.ok(homepage.includes('href="#services">See what we automate'));
     assert.match(homepage, /id="apps"[\s\S]*id="demos"[\s\S]*id="fractional-cto"/);
     assert.ok(cto.includes('mailto:contact@step3software.com?subject=Fractional%20CTO%20inquiry'));
     assert.doesNotMatch(homepage, /https?:\/\/[^"]+\.(?:js|css)/);

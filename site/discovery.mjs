@@ -194,7 +194,7 @@ function showReport({ report, preview: local }) {
     const details = node('details');
     details.append(node('summary','First check'),node('p',item.check));
     if (item.topic) {
-      details.append(link('Discuss this workflow', '/contact/?topic=Help%20me%20choose&opportunity=' + encodeURIComponent(item.topic)));
+      details.append(link('Discuss this workflow', '/contact/?opportunity=' + encodeURIComponent(item.topic)));
       if (item.key === 'invoice') details.append(link('Try invoice matching', '/demos/reconciliation/'));
       if (item.key === 'transfer' && item.brief === 'entry') details.append(link('Try form automation', '/demos/form-automation/'));
     }

@@ -1,6 +1,6 @@
 # Step3Software
 
-Website for custom microsoftware and fractional CTO services at step3software.com, with Basic, Moderate and Complex app levels and two working browser-local examples. [Product scope](docs/product-offer.md) defines the levels and request flow.
+Website for business automation and fractional CTO services at step3software.com, with an assessment and two browser-based examples. [Product scope](docs/product-offer.md) defines the levels and request flow.
 
 The [adaptive business assessment](docs/assessment.md) previews opportunities locally. An email address is required for the server-generated report. Local previews use a fictional address and never send mail.
 

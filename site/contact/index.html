@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Describe your micro app | Step3Software</title>
-  <meta name="description" content="Specify a Basic App or start a conversation about a Moderate or Complex micro application. Tell Step3Software what your app should do.">
+  <title>Talk to Phillip | Step3Software</title>
+  <meta name="description" content="Tell Phillip what takes up your time and what you would like to change.">
   <link rel="canonical" href="https://step3software.com/contact/">
   <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/products.css">
   <script type="module" src="/contact/app.mjs"></script>
@@ -11,30 +11,26 @@
 </head>
 <body>{{HEADER}}<main id="main" class="wrap contact-page app-request-page">
   <div class="contact-copy">
-    <p class="eyebrow">YOUR MICRO APP STARTS HERE</p><h1>What do you do<br>by hand?</h1>
-    <p class="lead">Describe one task, the information you start with and the result you need. Unsure which app fits? Choose “Help me choose” and Phillip will work through the details with you.</p>
+    <h1>What do you do<br>by hand?</h1>
+    <p class="lead">Tell me about the last time you did this work. Where did you lose time? I’ll look at what your existing tools can do and what would be worth automating.</p>
     <a class="contact-email" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
-    <p class="field-note">Work directly with Phillip Curry. Scope and price are confirmed before building.</p>
+    <p class="field-note">Phillip Curry · Step3Software</p>
   </div>
   <section class="workspace contact-builder" aria-labelledby="request-title">
-    <h2 id="request-title">Describe your app</h2>
+    <h2 id="request-title">Tell me about the work</h2>
     <form id="contact-form">
-      <label for="topic">App level</label>
-      <select id="topic" name="topic"><option>Basic App</option><option>Moderate App</option><option>Complex App</option><option>Help me choose</option></select>
-      <label for="app-type">Type of app</label>
-      <select id="app-type" name="app-type"><option>Reporting app</option><option>Spreadsheet reconciliation</option><option>Form automation</option><option>Other micro app</option></select>
-      <label for="app-name">Name the task or app</label>
+      <label for="app-name">What takes up your time?</label>
       <input id="app-name" name="app-name" maxlength="100" required placeholder="Weekly sales report">
-      <label for="context">What task should the app take off your hands?</label>
+      <label for="context">How do you do it today?</label>
       <textarea id="context" name="context" rows="3" maxlength="600" required placeholder="Compare two spreadsheets each week and highlight missed targets."></textarea>
-      <label for="inputs">What information goes in? (optional)</label>
+      <label for="inputs">Which tools or files do you use? (optional)</label>
       <textarea id="inputs" name="inputs" rows="3" maxlength="500" placeholder="A sales CSV and a spreadsheet of targets, matched by product code."></textarea>
-      <label for="outcome">What result do you need, and what rules should it follow?</label>
+      <label for="outcome">What would you like to change?</label>
       <textarea id="outcome" name="outcome" rows="3" maxlength="600" required placeholder="An exportable report showing sales and target by product. Flag anything below target."></textarea>
-      <p class="field-note">Describe the data; leave out passwords and private customer or patient details.</p>
-      <button type="submit">Open app request email</button>
+      <p class="field-note">Leave out passwords and private customer or patient details.</p>
+      <button type="submit">Draft an email to Phillip</button>
       <p class="feedback" id="feedback" role="status"></p>
     </form>
-    <p class="field-note">Opens a draft in your email app. Nothing is submitted through this website.</p>
+    <p class="field-note">You can review and edit the email before sending.</p>
   </section>
 </main>{{FOOTER}}</body></html>

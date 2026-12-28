@@ -11,7 +11,7 @@
 .app-level p { font-size: .95rem; }
 .app-level .level-summary { color: var(--ink); font-weight: 600; }
 .app-level .level-effort { margin-top: auto; padding-top: 12px; font-size: .85rem; color: var(--brand-green); }
-.app-level > a { align-self: flex-start; margin-top: 8px; }
+.app-level > a { align-self: flex-start; margin-top: auto; }
 .app-level > .text-link { min-height: 46px; display: inline-flex; align-items: center; }
 .app-request { display: block; width: fit-content; margin-top: 14px; font-size: .85rem; color: var(--brand-green); }
 .app-request-page { gap: 64px; align-items: start; }

@@ -298,3 +298,7 @@ Local Edge preview covered all six sectors at 1440, 390, 320, 1024, 768 and 1280
 ## Task-specific follow-ups
 
 26 tests passed, covering all 40 problem actions, one to five tasks in pairs, invalid selections and unchanged savings totals. Release build produced 22 files. Edge at 320, 390, 768, 1024, 1280 and 1440 CSS pixels covered three tasks across two pages, multiple selections, required Other text, back navigation, preserved notes in the browser report, estimate before email, reset, handoff and demos. No live email or deployment.
+
+## Automation positioning
+
+26 tests and release build passed. Edge at 320, 390, 768, 1024, 1280 and 1440 CSS pixels verified public homepage language, assessment through report, report handoff, contact prefill for billing, payroll, reporting and form entry, and demo controls. Reviewed mobile hero. Email draft composition tested in isolation. No live delivery or deployment.

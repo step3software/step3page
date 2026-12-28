@@ -1,6 +1,6 @@
 # Business automation assessment
 
-The homepage assessment uses the visitor's operating practices to suggest checks before commissioning a micro app. The CTO engagement remains separate.
+The homepage assessment uses the visitor's operating practices to suggest checks before investing in automation. The CTO engagement remains separate.
 
 ## Flow and data handling
 
@@ -8,7 +8,7 @@ The homepage assessment uses the visitor's operating practices to suggest checks
 - The build copies api/questions.mjs for the local estimate. Split 75% of reported hours equally among selected tasks, reserving 25% for other work. Apply task-specific low and high fractions, total before rounding, and value recovered hours at $30 for 52 weeks. These provisional assumptions need calibration. Profile fields describe the business and do not multiply the supplied workload.
 - Rank tasks by midpoint savings. Fill short lists with pilot checks that add no savings. The generated signals index supports contact links.
 - POST /api/assessment revalidates email syntax, active answers and opt-in. The server recomputes suggestions, estimates potential savings and prioritizes grouped recommendations. It makes no independent estimate of ROI. The API does not authenticate ownership of a mailbox.
-- Local npm run preview always uses a no-mail adapter. Use a fictional email. No assessment database or marketing enrollment. The separate application request link passes a catalog title only and still requires manual sending.
+- Local npm run preview always uses a no-mail adapter. Use a fictional email. No assessment database or marketing enrollment. The separate contact link passes a catalog title only and still requires manual sending.
 - Production submits only at the gate. Microsoft 365 receives the recipient and generated text report with follow-up preference. The sending mailbox keeps a Sent Items copy. Review it for explicit follow-up requests. Apply a reviewed retention policy and restrict mailbox access. The rate limiter holds address keys in process memory for the rolling window and purges expired entries on subsequent requests. No request body logging. Never enter patient, employee or client records.
 
 ## Release prerequisites
