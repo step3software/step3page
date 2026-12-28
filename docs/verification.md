@@ -282,3 +282,7 @@ npm test passed all 18 tests. npm run build:release generated 20 files. git diff
 npm test passed 23 checks, including browser-independent branch filtering, empty matches, economic scenarios, server-side validation, rate limiting, mocked Graph acceptance and failure handling. npm run build:release produced 22 static files plus a separately versioned api source directory.
 
 Local Edge preview covered all six sectors at 1440, 390, 320, 1024, 768 and 1280 px. Checked required fields, solo and payroll branching, removing a follow-up by changing an earlier answer, missing and malformed email, preview/report agreement, fictional request handoff, reset, optional invalid then corrected capacity estimates, print media visibility and reflow. Both demos passed keyboard success, invalid and reset paths at 320 and 1440. Reviewed screenshots of the assessment and report. No production deployment, mailbox access, external mail, actual PDF output or hosted Azure execution tested.
+
+## Short assessment and grouped savings report
+
+23 tests passed, including single-sided input, five-item limit, payroll grouping and one scenario across all tasks. Release build generated 22 static files. Local Edge checked the five-screen flow across six sectors at 320, 390, 768, 1024, 1280 and 1440 CSS pixels, empty selection, back navigation, keyboard selection, required and invalid email, grouped payroll, sample 40 hours at 25% and $30/hour, request handoff, reset and both existing demos. No live email or hosted release.

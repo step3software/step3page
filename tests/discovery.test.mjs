@@ -1,60 +1,70 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeAnswers, steps, sectors } from '../api/questions.mjs';
-import { rules, opportunities } from '../api/rules.mjs';
+import { activeAnswers, steps, sectors, shortlist } from '../api/questions.mjs';
+import { rules } from '../api/rules.mjs';
 import { assess, reportText } from '../api/report.mjs';
 import { handle } from '../api/handler.mjs';
 import { sendReport } from '../api/mail.mjs';
 import { tasks } from '../site/lib/discovery.mjs';
 
 function answers(overrides = {}) {
-  const a = { size:'growing', ...overrides };
-  for (let i=0; i<3; i++) for (const [, list] of steps(a)) {
-    for (const q of list) a[q.id] ??= Object.keys(q.options)[0];
-  }
+  const a = { sector:'field', size:'growing', priority:'cash', work:['time'], problems:['exceptions'], ...overrides };
+  for (const [, list] of steps(a).slice(0,2)) for (const q of list) a[q.id] ??= Object.keys(q.options)[0];
   return activeAnswers(a);
 }
-const body = { answers: answers(), email:'owner@example.test', followUp:false };
+const body = { answers:answers(), estimate:{ hours:40, rate:30, percent:25 }, email:'owner@example.test', followUp:false };
 const req = { method:'POST', headers:{'content-type':'application/json'}, body };
 
-test('every industry takes a distinct path and every selected signal has a brief', () => {
+test('six industries, two dropdown steps, two multi-select steps, five recommendations maximum', () => {
   const branches = new Set();
   for (const sector of Object.keys(sectors)) {
     const a = answers({sector});
-    branches.add(steps(a)[1][1][0].id);
-    assert.ok(assess({...body, answers:a}).recommendations.length);
+    const flow = steps(a);
+    assert.deepEqual(flow.map(x=>x[1].length),[3,2,8,8]);
+    branches.add(flow[1][1][0].id);
+    a.work = flow[2][1].map(row=>row[0]);
+    a.problems = flow[3][1].map(row=>row[0]);
+    const r = assess({...body, answers:a});
+    assert.equal(r.recommendations.length,5);
+    assert.equal(new Set(r.recommendations.map(item=>item.title)).size,5);
+    assert.equal(r.recommendations[0].title,'Billing and collections');
+    assert.equal(shortlist(a,rules).length,5);
   }
-  assert.equal(branches.size, 6);
-  for (const [key, choices,,,action,check,brief] of rules) {
-    assert.ok(action && check && tasks.some(t=>t.id === brief));
-    for (const choice of choices.split(' ')) assert.ok(opportunities({[key]:choice}).length);
+  assert.equal(branches.size,6);
+  for (const row of rules) assert.ok(tasks.some(t=>t.id === row[6]));
+});
+
+test('payroll grouped once, stale industry and team-specific answers ignored',()=>{
+  const r=assess(body);
+  assert.equal(r.recommendations.length,3);
+  assert.equal(r.recommendations.filter(x=>x.title==='Payroll improvements').length,1);
+  const changed=answers({sector:'health',size:'solo',dispatch:'calls'});
+  assert.ok(!changed.dispatch);
+  assert.deepEqual(changed.work,[]);
+  assert.deepEqual(changed.problems,[]);
+  assert.equal(assess({...body,answers:changed}),null);
+  assert.equal(assess({...body,answers:{...body.answers,proof:'unknown'}}),null);
+});
+
+test('a task or a problem alone is enough, with relevant pilot steps for a single finding',()=>{
+  for(const pick of [{work:['invoice'], problems:[]},{work:[],problems:['leads']}]) {
+    const r=assess({...body,answers:answers({dispatch:'auto',proof:'clock',...pick})});
+    assert.equal(r.recommendations.length,3);
+    assert.equal(r.recommendations.at(-1).title,'Measure the pilot');
   }
 });
 
-test('inactive branches and stale choices do not contribute to the report', () => {
-  const a = answers({ size:'solo', sector:'health', bill:'sale', ai:'none', time:'copy', invoice:'compare', dispatch:'sheet', checks:'none' });
-  for (const key of ['time','invoice','dispatch','checks','exceptions']) assert.ok(!(key in a));
-  assert.ok(a.coverage && a.away);
-  const report = assess({...body,answers:{ ...a, invoice:'trust' }});
-  assert.ok(!report.recommendations.some(r=>r.key==='invoice'));
-  assert.equal(assess({...body,answers:{ ...a, coverage:'bogus' }}),null);
-});
-
-test('no matched gaps does not invent an opportunity', () => {
-  const a = answers({leads:'auto',client:'none',admin:'none',costs:'auto',sector:'field',dispatch:'auto',proof:'clock',bill:'sale',receipts:'auto',time:'none',
-    join:'auto',approval:'rules',report:'ready',transfer:'none',documents:'none',ai:'none'});
-  assert.equal(assess({...body, answers:a}).recommendations.length, 0);
-});
-
-test('optional economics only use a relevant workflow and owner inputs', () => {
-  const estimate = { key:'dispatch', hours:20, remaining:5, rate:30 };
-  const r = assess({...body,estimate});
-  assert.match(r.scenario,/180 hours/);
-  assert.match(r.scenario,/5,400/);
-  assert.equal(r.recommendations[0].key, 'dispatch');
-  assert.equal(assess(body).scenario,'');
-  for (const invalid of [{key:'intake'},{remaining:21},{rate:-1},{hours:null},{remaining:NaN}]) {
-    assert.equal(assess({...body,estimate:{...estimate,...invalid}}),null);
+test('one workload scenario leads the email without double counting or invented dollar values',()=>{
+  const r=assess(body);
+  assert.equal(r.savings.headline,'10 hours per month');
+  assert.match(r.savings.annual,/120 hours.*3,600/);
+  assert.match(reportText(r,false),/^Potential time savings — 10 hours per month/);
+  assert.match(r.savings.basis,/25%/);
+  const noRate=assess({...body,estimate:{hours:1,percent:50}});
+  assert.equal(noRate.savings.headline,'30 minutes per month');
+  assert.doesNotMatch(noRate.savings.annual,/\$/);
+  for(const bad of [{hours:null},{rate:-10},{percent:150},{hours:NaN}]) {
+    assert.equal(assess({...body,estimate:{...body.estimate,...bad}}),null);
   }
 });
 

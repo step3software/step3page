@@ -33,54 +33,77 @@ const sectorQuestions = {
     q('handoff','How does the next person know work is ready?', { manual:'I contact them', check:'They check a list', auto:'Automatic assignment', none:'No handoff' })]
 };
 
+// A checked item points to a process and a signal in the assessment catalog.
+const work = [
+  ['invoice','compare','Checking jobs against invoices'],
+  ['receipts','manual','Matching payments to invoices'],
+  ['time','copy','Preparing payroll from timesheets'],
+  ['report','combine','Building recurring reports'],
+  ['transfer','copy','Copying data between systems'],
+  ['costs','manual','Checking supplier bills'],
+  ['client','setup','Setting up new customers'],
+  ['documents','sort','Sorting incoming documents']
+];
+const problems = [
+  ['due','list','Late payments slip through'],
+  ['leads','lost','Customer inquiries go unanswered'],
+  ['exceptions','late','Payroll mistakes surface too late'],
+  ['approval','owner','Decisions pile up on my desk'],
+  ['transfer','files','Imports need manual cleanup'],
+  ['client','info','We chase missing customer details'],
+  ['documents','key','We retype details from documents'],
+  ['checks','sample','AI output needs constant checking']
+];
+
 export function steps(a) {
-  const billing = [
-    q('bill','How do you charge for work?', { job:'Per job, visit or order', time:'Time or expenses', recurring:'Recurring fees', sale:'At the point of sale', none:'No direct billing' }),
-    ...(a.bill && !['sale','none'].includes(a.bill) ? [
-      q('invoice','How do you check that everything billable was invoiced?', { compare:'Compare reports by hand', trust:'Rely on staff to remember', alerts:'Automatic exception checks' }),
-      q('due','How do you follow up on overdue balances?', { list:'Review a list and send reminders', late:'Only when cash is tight', auto:'Scheduled reminders', none:'Not applicable' })
-    ] : []),
-    q('costs','How are supplier bills checked?', { paper:'Read and rekey invoices', manual:'Compare orders and deliveries by hand', late:'Only after a discrepancy', auto:'Already checked automatically', none:'Not applicable' }),
-    q('receipts','How do you match payments to records?', { manual:'Review line by line', export:'Compare spreadsheets', auto:'Software matches them', none:'Not applicable' })
-  ];
-  const staff = a.size === 'solo' ? [
-    q('away','What would stall if you took a week off?', { replies:'Responding to customers', reports:'Preparing updates', deadlines:'Tracking deadlines', none:'Nothing routine' })
-  ] : [
-    q('time','How do work hours reach payroll?', { paper:'Paper or messages', copy:'Export and edit a file', direct:'Directly from timekeeping', none:'No hourly payroll' }),
-    ...(a.time && a.time !== 'none' ? [q('exceptions','How do you detect missing or inconsistent hours?', { manual:'Compare shifts manually', late:'After payroll questions', auto:'Flagged before approval' })] : []),
-    q('join','What happens when an employee starts?', { manual:'Set up access one system at a time', lists:'Manually work through a checklist', auto:'Role-based setup', none:'Rarely hire' }),
-    q('admin','Which staffing issue most often needs attention?', { expiry:'Expiring credentials', coverage:'Unexpected absences', leaving:'Removing access when people leave', none:'No recurring issue' }),
-    q('approval','How do routine decisions get approved?', { owner:'Everything waits for me', email:'Email or chat threads', rules:'Defined approval workflow' })
-  ];
+  const solo = a.size === 'solo';
   return [
     ['Your business', profile],
-    ['Daily operations', [
-      ...(Object.hasOwn(sectorQuestions, a.sector) ? sectorQuestions[a.sector] : []),
-      q('leads','How do new inquiries reach the right person?', { inbox:'Someone sorts messages', lost:'Some go unanswered', copy:'We copy details into a tracker', auto:'Routed automatically', none:'No inbound inquiries' }),
-      q('client','What takes the most time when starting work for a customer?', { info:'Collecting missing details', setup:'Setting up records in several tools', signing:'Chasing approvals or signatures', none:'No recurring delays' })
-    ]],
-    ['Billing & collections', billing],
-    ['People & approvals', staff],
-    ['Systems & reporting', [
-      q('tools','Where does most administrative work happen?', { sheets:'Excel or Google Sheets', suite:'One business system', many:'Several specialized systems', paper:'Paper and email' }),
-      q('transfer','How does data move between systems?', { copy:'Rekey records', files:'Clean and import files', sync:'Automatic sync', none:'No transfers' }),
-      q('report','How do you get regular management figures?', { combine:'Combine exports', repeat:'Recreate the same report', late:'Ask someone when needed', ready:'Available on demand' }),
-      q('documents','What happens to incoming documents?', { key:'Staff read and type key fields', sort:'Staff sort and file by hand', auto:'Already structured', none:'Very few documents' })
-    ]],
-    ['AI & oversight', [
-      q('ai','Where are you using AI today?', { none:'Nowhere yet', personal:'Individual writing or research', trial:'Testing a workflow', live:'Part of daily operations' }),
-      ...(a.ai && a.ai !== 'none' ? [q('checks','How do you check the results?', { none:'No consistent review', sample:'Occasional spot checks', formal:'Defined review process' })] : []),
-      q('concern','What matters most when choosing a solution?', { privacy:'Keeping records private', accuracy:'Reliable results', cost:'Limiting ongoing costs', adoption:'Making it easy for the team' })
-    ]]
+    ['Daily operations', Object.hasOwn(sectorQuestions, a.sector) ? sectorQuestions[a.sector] : []],
+    ['What do you do by hand?', solo ? work.filter(([key]) => key !== 'time') : work],
+    ['What slows you down?', solo ? problems.filter(([key]) => key !== 'exceptions') : problems]
   ];
 }
 
 export function activeAnswers(a) {
   const clean = {};
-  for (const [, questions] of steps(a)) {
-    for (const question of questions) {
-      if (typeof a[question.id] === "string" && Object.hasOwn(question.options, a[question.id])) clean[question.id] = a[question.id];
+  steps(a).forEach(([, questions], i) => {
+    if (i < 2) {
+      for (const q of questions) {
+        if (typeof a[q.id] === 'string' && Object.hasOwn(q.options, a[q.id])) clean[q.id] = a[q.id];
+      }
+    } else {
+      const key = i === 2 ? 'work' : 'problems';
+      clean[key] = questions.map(([id]) => id).filter(id => Array.isArray(a[key]) && a[key].includes(id));
     }
-  }
+  });
   return clean;
+}
+
+const categories = {
+  'Payroll improvements': ['time','exceptions'],
+  'Billing and collections': ['invoice','due','receipts','claims'],
+  'Customer intake': ['leads','client','requests','intake'],
+  'Data entry and file cleanup': ['transfer','documents','orders'],
+  'Approvals and handoffs': ['approval','handoff','close'],
+  'Scheduling and visit checks': ['dispatch','proof']
+};
+
+export function shortlist(a, rules) {
+  const groups = new Map();
+  const selected = steps(a).slice(2).flatMap(([, options], i) =>
+    options.filter(([id]) => a[i ? 'problems' : 'work'].includes(id)));
+  for (const [index, rule] of rules.entries()) {
+    const [id, values, goal, title] = rule;
+    const match = selected.find(([key, value]) => key === id && values.split(' ').includes(value));
+    if (!match && !values.split(' ').includes(a[id])) continue;
+    const group = Object.keys(categories).find(key => categories[key].includes(id)) ?? title;
+    const entry = groups.get(group) ?? { title:group, score:0, indexes:[] };
+    entry.indexes.push(index);
+    entry.score += (goal === a.priority ? 5 : 0) + (match ? 2 : 1);
+    groups.set(group,entry);
+  }
+  return [...groups.values()].map(group => ({
+    ...group, title:group.indexes.length > 1 ? group.title : rules[group.indexes[0]][3]
+  })).sort((x,y) => y.score - x.score).slice(0,5);
 }

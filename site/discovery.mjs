@@ -1,4 +1,4 @@
-import { steps, activeAnswers } from './lib/questions.mjs';
+import { steps, activeAnswers, shortlist } from './lib/questions.mjs';
 import { signals } from './lib/signals.mjs';
 
 const get = id => document.getElementById(id);
@@ -10,7 +10,7 @@ const next = get('next-step');
 const issue = get('assessment-error');
 const output = get('full-report');
 const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-const answers = {};
+const answers = {work:[], problems:[]};
 const pages = steps({}).length;
 let index = 0;
 let pending = false;
@@ -40,50 +40,57 @@ function select(id, title, options, placeholder = 'Choose an answer') {
   return label;
 }
 
-function renderQuestions(changed) {
+function renderQuestions() {
   const list = steps(answers)[index][1];
-  for (const old of [...fields.querySelectorAll('select')]) {
-    if (!list.some(q => q.id === old.id)) {
-      delete answers[old.id];
-      old.parentElement.remove();
+  if (index < 2) {
+    for (const q of list) {
+      const label = select(q.id, q.label, q.options);
+      label.querySelector('select').onchange = event => { answers[q.id] = event.target.value; };
+      fields.append(label);
     }
+    return;
   }
-  list.forEach((q, i) => {
-    if (get(q.id)) return;
-    const label = select(q.id, q.label, q.options);
-    label.querySelector('select').addEventListener('change', event => {
-      answers[q.id] = event.target.value;
-      renderQuestions(true);
-    });
-    fields.insertBefore(label, fields.children[i] ?? null);
-  });
-  if (changed) issue.hidden = true;
+  const key = index === 2 ? 'work' : 'problems';
+  fields.append(node('p', index === 2
+    ? 'Select all that apply, or continue to the problems you see.'
+    : answers.work.length ? 'Select any that apply, or continue with just your tasks.' : 'Select at least one issue, or go back to choose a task.'));
+  const grid = node('div', '', 'pick-grid');
+  for (const [id,,text] of list) {
+    const label = node('label', text);
+    const box = node('input');
+    Object.assign(box, {type:'checkbox', value:id, checked:answers[key].includes(id)});
+    box.onchange = () => {
+      answers[key] = [...grid.querySelectorAll(':checked')].map(input => input.value);
+    };
+    label.prepend(box);
+    grid.append(label);
+  }
+  fields.append(grid);
 }
 
 function gate() {
-  const matches = signals.filter(([id, choices]) => choices.split(' ').includes(answers[id]))
-    .sort((a,b) => Number(b[2] === answers.priority) - Number(a[2] === answers.priority));
-  const first = matches.slice(0,3).map(m => m[3]).join(' · ');
-  heading.textContent = matches.length ? matches.length + (matches.length === 1 ? ' opportunity' : ' opportunities') + ' to explore' : 'Your operations review';
-  fields.append(node('p', first || 'No clear gaps surfaced. Your report includes checks to run before investing in new software.', 'signal'));
-  if (matches.length) {
-    const details = node('details');
-    details.append(node('summary', 'Estimate the value of staff time (optional)'));
-    const choices = Object.fromEntries(matches.map(([id,,, title]) => [id,title]));
-    const choice = select('focus-task', 'Choose one process', choices);
-    const picker = choice.querySelector('select');
-    picker.value = matches[0][0];
-    details.append(choice);
-    for (const [id, title] of [['hours','Current staff hours per month'], ['remaining','Hours per month if improved, including review'], ['rate','Hourly labor cost in USD (optional)']]) {
-      const label = node('label', title);
-      const input = node('input');
-      Object.assign(input, { type: 'number', id, min: id === 'remaining' ? '0' : '0.01', max: '10000', step: '0.01', inputMode: 'decimal' });
-      label.append(input);
-      details.append(label);
-    }
-    picker.addEventListener('change', () => details.querySelectorAll('input').forEach(input => { input.value = ''; }));
-    fields.append(details);
+  const matches = shortlist(answers, signals);
+  heading.textContent = 'What could you save?';
+  fields.append(node('p', 'Your plan covers ' + matches.slice(0, 2).map(m => m.title.toLowerCase()).join(' and ') +
+    (matches.length > 2 ? ', plus other opportunities.' : '.')));
+  const hours = node('label','Total hours a month spent on this work');
+  const time = node('input');
+  Object.assign(time,{id:'hours',type:'number',min:'0.01',max:'10000',step:'0.01',required:true,inputMode:'decimal',placeholder:'Estimate across your team'});
+  hours.append(time);
+  const percent = node('fieldset', '', 'reduction');
+  percent.append(node('legend','What if you cut that time by…'));
+  for (const value of [10,25,50]) {
+    const option = node('label', value + '%');
+    const radio = node('input');
+    Object.assign(radio,{type:'radio', name:'percent', value, checked:value === 25});
+    option.prepend(radio);
+    percent.append(option);
   }
+  const rate = node('label','Hourly labor cost in USD (optional)');
+  const cost = node('input');
+  Object.assign(cost,{id:'rate',type:'number',min:'0.01',max:'10000',step:'0.01',inputMode:'decimal',placeholder:'Include to see dollar value'});
+  rate.append(cost);
+  fields.append(hours, percent, rate);
   const address = node('label', 'Email address for the full report');
   const input = node('input');
   Object.assign(input, { id:'email', type:'email', required:true, maxLength:254, autocomplete:'email', placeholder:'you@company.com' });
@@ -108,10 +115,10 @@ function render(move = true) {
   get('assessment-progress').value = index + 1;
   if (index < pages) {
     heading.textContent = steps(answers)[index][0];
-    renderQuestions(false);
+    renderQuestions();
   } else gate();
   next.textContent = index === pages ? (preview ? 'Preview full report' : 'Email my full report') :
-    index === pages - 1 ? 'Preview opportunities →' : 'Continue →';
+    index === pages - 1 ? 'Estimate savings →' : 'Continue →';
   if (move) {
     heading.focus({ preventScroll: true });
     if (form.getBoundingClientRect().top < 0 || form.getBoundingClientRect().bottom > innerHeight) form.scrollIntoView();
@@ -119,18 +126,20 @@ function render(move = true) {
 }
 
 function showReport({ report, preview: local }) {
-  const intro = node('div', '', 'report-intro');
-  const title = node('h2', 'Your automation plan');
+  const { savings, recommendations } = report;
+  const intro = node('div','','report-intro');
+  const title = node('h2', savings.headline);
   title.tabIndex = -1;
-  intro.append(node('p', local ? 'LOCAL PREVIEW · NO EMAIL SENT' : 'REPORT ACCEPTED FOR EMAIL DELIVERY', 'eyebrow'),
-    title, node('p', report.profile, 'lead'), node('p', report.order));
-  if (report.scenario) intro.append(node('p', report.scenario, 'scenario'));
+  intro.append(node('p','POTENTIAL TIME SAVINGS','eyebrow'), title,
+    node('p',savings.annual,'annual'), node('p',savings.basis),
+    node('p',local ? 'Local preview. No email sent.' : 'Report accepted for email delivery.'));
   const actions = node('div', '', 'actions');
   const print = node('button', 'Print or save PDF');
   print.onclick = () => window.print();
   const restart = node('button', 'New assessment', 'secondary');
   restart.onclick = () => {
     for (const key of Object.keys(answers)) delete answers[key];
+    Object.assign(answers, { work:[], problems:[] });
     index = 0;
     output.hidden = true;
     output.replaceChildren();
@@ -140,22 +149,18 @@ function showReport({ report, preview: local }) {
   actions.append(print, restart);
   intro.append(actions);
   const content = node('div');
-  if (report.recommendations.length) {
-    const first = report.recommendations[0];
-    intro.insertBefore(node('p', 'Start with ' + first.title.toLowerCase() + '. ' + first.check, 'start-here'), actions);
-  }
-  content.append(node('h3', 'Before you invest'));
-  const list = node('ul');
-  for (const tip of report.guidance) list.append(node('li', tip));
-  content.append(list);
-  for (const [i, item] of report.recommendations.entries()) {
+  content.append(node('h3', 'Your top ' + recommendations.length + ' recommendations'));
+  for (const [i,item] of recommendations.entries()) {
     const article = node('article');
-    article.append(node('p', item.ai ? 'OPTIONAL AI · HUMAN REVIEW' : 'RULE-BASED AUTOMATION', 'eyebrow'),
-      node('h3', (i + 1) + '. ' + item.title), node('p', item.evidence, 'evidence'),
-      node('p', item.action), node('strong','First check'), node('p', item.check),
-      link('Discuss this workflow', '/contact/?topic=Help%20me%20choose&opportunity=' + encodeURIComponent(item.title)));
-    if (item.key === 'invoice') article.append(link('Try invoice matching', '/demos/reconciliation/'));
-    if (item.key === 'transfer' && item.brief === 'entry') article.append(link('Try form automation', '/demos/form-automation/'));
+    article.append(node('h3', (i+1) + '. ' + item.title), node('p',item.action));
+    const details = node('details');
+    details.append(node('summary','First check'),node('p',item.check));
+    if (item.topic) {
+      details.append(link('Discuss this workflow', '/contact/?topic=Help%20me%20choose&opportunity=' + encodeURIComponent(item.topic)));
+      if (item.key === 'invoice') details.append(link('Try invoice matching', '/demos/reconciliation/'));
+      if (item.key === 'transfer' && item.brief === 'entry') details.append(link('Try form automation', '/demos/form-automation/'));
+    }
+    article.append(details);
     content.append(article);
   }
   output.replaceChildren(intro, content);
@@ -173,31 +178,25 @@ function warn(message) {
 
 back.onclick = () => { if (index && !pending) { index--; render(); } };
 form.addEventListener('input', () => { issue.hidden = true; });
-form.addEventListener('invalid', event => {
-  const details = event.target.closest('details');
-  if (details) details.open = true;
-}, true);
 
 form.onsubmit = async event => {
   event.preventDefault();
   if (pending) return;
   if (index < pages) {
     const clean = activeAnswers(answers);
+    if (index === pages - 1 && !(clean.work.length || clean.problems.length)) {
+      return warn('Choose a problem here or go back to select a task.');
+    }
+    Object.assign(answers, clean);
     for (const key of Object.keys(answers)) if (!Object.hasOwn(clean, key)) delete answers[key];
     index++;
     render();
     return;
   }
-  let estimate = null;
-  if (get('hours') && ['hours','remaining','rate'].some(id => get(id).value !== '')) {
-    const hours = get('hours').valueAsNumber;
-    const remaining = get('remaining').valueAsNumber;
-    if (!hours || !(remaining <= hours)) {
-      fields.querySelector('details').open = true;
-      return warn('Enter current hours and remaining hours between zero and the current total, or clear all estimates.');
-    }
-    estimate = { key:get('focus-task').value, hours, remaining, rate:get('rate').valueAsNumber || null };
-  }
+  const estimate = {
+    hours:get('hours').valueAsNumber, percent:Number(form.elements.percent.value),
+    rate:get('rate').valueAsNumber || null
+  };
   const body = { answers:activeAnswers(answers), estimate, email:get('email').value.trim(), followUp:get('follow-up')?.checked ?? false };
   pending = next.disabled = back.disabled = fields.inert = true;
   issue.hidden = true;
@@ -219,6 +218,18 @@ form.onsubmit = async event => {
   }
 };
 
+window.addEventListener('beforeprint', () => {
+  for (const d of output.querySelectorAll('details:not([open])')) {
+    d.dataset.print = 'true';
+    d.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const d of output.querySelectorAll('details[data-print]')) {
+    d.open = false;
+    delete d.dataset.print;
+  }
+});
 render(false);
 form.hidden = false;
 get('find-tasks').href = '#discovery';
