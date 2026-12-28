@@ -65,6 +65,7 @@ test('production build resolves templates, links every local resource and produc
     assert.ok(paths.has('index.html')); assert.ok(paths.has('demos/reconciliation/app.mjs'));
     for (const item of manifest.filter(x => x.path.endsWith('.html'))) {
       const html = await readFile(join(output, item.path), 'utf8');
+      assert.ok(html.includes('href="/#fractional-cto"'));
       assert.doesNotMatch(html, /{{[A-Z_]+}}/); assert.match(html, /<main id="main"/);
       assert.match(html, /contact@step3software.com/); assert.doesNotMatch(html, /birding|knowledge-assistant/i);
       for (const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
@@ -73,6 +74,10 @@ test('production build resolves templates, links every local resource and produc
       }
     }
     const homepage = await readFile(join(output, 'index.html'), 'utf8');
+    assert.ok(homepage.includes('id="fractional-cto"'));
+    assert.ok(homepage.includes('id="cto-heading">Fractional CTO'));
+    assert.ok(homepage.includes('mailto:contact@step3software.com?subject=Fractional%20CTO%20inquiry'));
+    assert.ok(homepage.includes('href="#apps"'));
     assert.doesNotMatch(homepage, /https?:\/\/[^"]+\.(?:js|css)/);
     const receipt = JSON.parse(await readFile(join(output, 'release-manifest.json')));
     assert.equal(receipt.release, true); assert.equal(receipt.files.length, manifest.length);

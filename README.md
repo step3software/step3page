@@ -1,6 +1,6 @@
 # Step3Software
 
-Product website for custom microsoftware at step3software.com, with Basic, Moderate and Complex app levels and two working browser-local examples. [Product scope](docs/product-offer.md) defines the levels and request flow.
+Website for fractional CTO services and custom microsoftware at step3software.com, with Basic, Moderate and Complex app levels and two working browser-local examples. [Product scope](docs/product-offer.md) defines the levels and request flow.
 
 ## Run locally
 

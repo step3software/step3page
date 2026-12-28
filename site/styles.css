@@ -11,3 +11,5 @@
 
 /* Reserve transient feedback space without moving controls or results. */
 @media(max-width:760px){.feedback{min-height:6.4em}.form-grid{grid-template-columns:1fr}}
+
+@media (max-width: 400px) { nav { flex-wrap: wrap; } }
