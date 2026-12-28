@@ -91,13 +91,10 @@
   #full-report article { break-inside: avoid; }
 }
 #discovery .pick-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
-#discovery .pick-grid label, #discovery .reduction label { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 12px; border: 1px solid #ffffff60; border-radius: 6px; margin: 0; font-size: .9rem; line-height: 1.35; }
-#discovery .pick-grid label:has(:checked), #discovery .reduction label:has(:checked) { color: var(--brand-green); background: var(--paper); }
-#discovery :is(.pick-grid,.reduction) input { accent-color: var(--brand-burgundy); margin: 0; min-height: 0; width: 18px; height: 18px; flex: none; }
-#discovery .reduction { border: none; padding: 0; margin: 0 0 16px; min-width: 0; display: flex; gap: 8px; flex-wrap: wrap; }
-#discovery .reduction legend { font-size: .94rem; font-weight: 650; margin-bottom: 8px; }
-#discovery .reduction label { flex: 1; justify-content: center; padding: 10px 5px; min-height: 44px; }
-#discovery :is(.pick-grid,.reduction) label:focus-within { outline: 2px solid white; outline-offset: 2px; }
+#discovery .pick-grid label { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 12px; border: 1px solid #ffffff60; border-radius: 6px; margin: 0; font-size: .9rem; line-height: 1.35; }
+#discovery .pick-grid label:has(:checked) { color: var(--brand-green); background: var(--paper); }
+#discovery .pick-grid input { accent-color: var(--brand-burgundy); margin: 0; min-height: 0; width: 18px; height: 18px; flex: none; }
+#discovery .pick-grid label:focus-within { outline: 2px solid white; outline-offset: 2px; }
 #full-report .annual { color: var(--brand-green); font-size: 1.2rem; font-weight: 650; }
 #full-report summary { cursor: pointer; color: var(--brand-burgundy); font-weight: 650; }
 #full-report details p { margin: 10px 0; }

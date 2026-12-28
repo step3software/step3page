@@ -8,26 +8,30 @@ export const sectors = {
 };
 const profile = [
   q('sector', 'What kind of business do you run?', sectors),
-  q('size', 'How many people work in the business?', { solo:'Just me', small:'2–10', growing:'11–50', mid:'51–200', large:'More than 200' }),
-  q('priority', 'What most limits growth today?', { cash:'Billing delays or missed revenue', time:'Administrative workload', quality:'Errors and rework', owner:'Too much depends on me', unknown:'I’m still figuring that out' })
+  q('size', 'How many people work here, including you?', { solo:'Just me', small:'2–10', growing:'11–50', mid:'51–200', large:'More than 200' }),
+  q('revenue', 'What’s your business’s annual revenue (USD)?', {
+    micro:'Under $250,000', small:'$250,000 to under $1 million', medium:'$1 million to under $5 million',
+    high:'$5 million to under $20 million', major:'$20 million or more', unknown:'Unsure or prefer not to say'
+  })
 ];
+const priority = q('priority', 'Which problem would you tackle first?', { cash:'Billing delays or missed revenue', time:'Administrative workload', quality:'Errors and rework', owner:'Too much depends on me', unknown:'I’m still figuring that out' });
 
 const sectorQuestions = {
   field: [
-    q('dispatch','How do crews receive schedule changes?', { calls:'Individual calls or texts', sheet:'A shared spreadsheet', auto:'Live dispatch system' }),
-    q('proof','How do you know a visit was completed?', { messages:'Photos or messages', paper:'Paper job sheets', clock:'Digital check-in records', none:'We don’t check consistently' })],
+    q('dispatch','How do crews receive schedule changes?', { calls:'Individual calls or texts', sheet:'A shared spreadsheet', auto:'Live dispatch system', na:'We don’t dispatch crews' }),
+    q('proof','How do you know a visit was completed?', { messages:'Photos or messages', paper:'Paper job sheets', clock:'Digital check-in records', none:'We don’t check consistently', na:'We don’t make visits' })],
   health: [
-    q('coverage','How do you track authorization limits?', { excel:'Spreadsheets or calendars', manual:'Staff check individual portals', auto:'Automatic alerts', none:'Not applicable' }),
+    q('coverage','How do you know when a patient runs out of authorized visits?', { excel:'Spreadsheets or calendars', manual:'Staff check individual portals', auto:'Automatic alerts', none:'Not applicable' }),
     q('claims','How are rejected claims followed up?', { queue:'Tracked queue with owners', manual:'Staff review separate reports', adhoc:'As problems surface', none:'No claims' })],
   finance: [
-    q('intake','How do clients supply month-end records?', { email:'Email attachments', chase:'Repeated requests across channels', portal:'Standard upload checklist' }),
-    q('close','How do you track outstanding close tasks?', { manual:'Personal lists or spreadsheets', email:'Email threads', auto:'Shared workflow with reminders' })],
+    q('intake','How do clients supply month-end records?', { email:'Email attachments', chase:'Repeated requests across channels', portal:'Standard upload checklist', na:'We don’t collect records' }),
+    q('close','How do you track what’s left to close the books?', { manual:'Personal lists or spreadsheets', email:'Email threads', auto:'Shared workflow with reminders', na:'We don’t handle month-end close' })],
   retail: [
     q('stock','How do you identify stock discrepancies?', { manual:'Compare counts and reports', late:'When orders fail', auto:'Exception alerts', none:'No inventory' }),
-    q('orders','How do orders reach fulfillment?', { copy:'Re-entered by staff', csv:'File exports', auto:'Connected systems' })],
+    q('orders','How do orders get to the team that ships them?', { copy:'Re-entered by staff', csv:'File exports', auto:'Connected systems', na:'We don’t ship orders' })],
   professional: [
-    q('scope','How are estimates and proposals prepared?', { manual:'Written from scratch', copy:'Copy a previous proposal', auto:'Standard templates and pricing' }),
-    q('budget','When do you notice a project has exceeded its budget?', { late:'At billing or completion', manual:'Manual periodic review', auto:'Automatic alerts', none:'Not tracked' })],
+    q('scope','How are estimates and proposals prepared?', { manual:'Written from scratch', copy:'Copy a previous proposal', auto:'Standard templates and pricing', na:'We don’t send estimates' }),
+    q('budget','When do you notice a project has exceeded its budget?', { late:'At billing or completion', manual:'Manual periodic review', auto:'Automatic alerts', none:'Not tracked', na:'We don’t bill by project' })],
   other: [
     q('requests','Where do new requests arrive?', { scattered:'Phone, email and messages', manual:'An inbox someone sorts', auto:'Structured intake' }),
     q('handoff','How does the next person know work is ready?', { manual:'I contact them', check:'They check a list', auto:'Automatic assignment', none:'No handoff' })]
@@ -35,33 +39,33 @@ const sectorQuestions = {
 
 // A checked item points to a process and a signal in the assessment catalog.
 const work = [
-  ['invoice','compare','Checking jobs against invoices'],
+  ['invoice','compare','Checking that completed work gets billed'],
   ['receipts','manual','Matching payments to invoices'],
-  ['time','copy','Preparing payroll from timesheets'],
-  ['report','combine','Building recurring reports'],
+  ['time','copy','Copying hours from timesheets into payroll'],
+  ['report','combine','Combining files for weekly or monthly reports'],
   ['transfer','copy','Copying data between systems'],
-  ['costs','manual','Checking supplier bills'],
+  ['costs','manual','Matching supplier bills to orders'],
   ['client','setup','Setting up new customers'],
   ['documents','sort','Sorting incoming documents']
 ];
 const problems = [
-  ['due','list','Late payments slip through'],
+  ['due','list','Overdue invoices go unnoticed'],
   ['leads','lost','Customer inquiries go unanswered'],
   ['exceptions','late','Payroll mistakes surface too late'],
-  ['approval','owner','Decisions pile up on my desk'],
-  ['transfer','files','Imports need manual cleanup'],
+  ['approval','owner','Work stops while people wait for my approval'],
+  ['transfer','files','Files need fixing before we can import them'],
   ['client','info','We chase missing customer details'],
   ['documents','key','We retype details from documents'],
-  ['checks','sample','AI output needs constant checking']
+  ['checks','sample','We keep correcting AI-generated work']
 ];
 
 export function steps(a) {
   const solo = a.size === 'solo';
   return [
     ['Your business', profile],
-    ['Daily operations', Object.hasOwn(sectorQuestions, a.sector) ? sectorQuestions[a.sector] : []],
-    ['What do you do by hand?', solo ? work.filter(([key]) => key !== 'time') : work],
-    ['What slows you down?', solo ? problems.filter(([key]) => key !== 'exceptions') : problems]
+    ['Daily operations', [...(Object.hasOwn(sectorQuestions, a.sector) ? sectorQuestions[a.sector] : []), priority]],
+    ['Which tasks involve manual work?', solo ? work.filter(([key]) => key !== 'time') : work],
+    ['Where does work get stuck?', solo ? problems.filter(([key]) => key !== 'exceptions') : problems]
   ];
 }
 

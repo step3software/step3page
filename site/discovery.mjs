@@ -70,27 +70,9 @@ function renderQuestions() {
 
 function gate() {
   const matches = shortlist(answers, signals);
-  heading.textContent = 'What could you save?';
+  heading.textContent = 'Get your savings estimate';
   fields.append(node('p', 'Your plan covers ' + matches.slice(0, 2).map(m => m.title.toLowerCase()).join(' and ') +
     (matches.length > 2 ? ', plus other opportunities.' : '.')));
-  const hours = node('label','Total hours a month spent on this work');
-  const time = node('input');
-  Object.assign(time,{id:'hours',type:'number',min:'0.01',max:'10000',step:'0.01',required:true,inputMode:'decimal',placeholder:'Estimate across your team'});
-  hours.append(time);
-  const percent = node('fieldset', '', 'reduction');
-  percent.append(node('legend','What if you cut that time by…'));
-  for (const value of [10,25,50]) {
-    const option = node('label', value + '%');
-    const radio = node('input');
-    Object.assign(radio,{type:'radio', name:'percent', value, checked:value === 25});
-    option.prepend(radio);
-    percent.append(option);
-  }
-  const rate = node('label','Hourly labor cost in USD (optional)');
-  const cost = node('input');
-  Object.assign(cost,{id:'rate',type:'number',min:'0.01',max:'10000',step:'0.01',inputMode:'decimal',placeholder:'Include to see dollar value'});
-  rate.append(cost);
-  fields.append(hours, percent, rate);
   const address = node('label', 'Email address for the full report');
   const input = node('input');
   Object.assign(input, { id:'email', type:'email', required:true, maxLength:254, autocomplete:'email', placeholder:'you@company.com' });
@@ -118,7 +100,7 @@ function render(move = true) {
     renderQuestions();
   } else gate();
   next.textContent = index === pages ? (preview ? 'Preview full report' : 'Email my full report') :
-    index === pages - 1 ? 'Estimate savings →' : 'Continue →';
+    index === pages - 1 ? 'Continue →' : 'Continue →';
   if (move) {
     heading.focus({ preventScroll: true });
     if (form.getBoundingClientRect().top < 0 || form.getBoundingClientRect().bottom > innerHeight) form.scrollIntoView();
@@ -153,6 +135,7 @@ function showReport({ report, preview: local }) {
   for (const [i,item] of recommendations.entries()) {
     const article = node('article');
     article.append(node('h3', (i+1) + '. ' + item.title), node('p',item.action));
+    if (item.value) article.querySelector('h3').after(node('strong',item.value));
     const details = node('details');
     details.append(node('summary','First check'),node('p',item.check));
     if (item.topic) {
@@ -193,11 +176,7 @@ form.onsubmit = async event => {
     render();
     return;
   }
-  const estimate = {
-    hours:get('hours').valueAsNumber, percent:Number(form.elements.percent.value),
-    rate:get('rate').valueAsNumber || null
-  };
-  const body = { answers:activeAnswers(answers), estimate, email:get('email').value.trim(), followUp:get('follow-up')?.checked ?? false };
+  const body = { answers:activeAnswers(answers), email:get('email').value.trim(), followUp:get('follow-up')?.checked ?? false };
   pending = next.disabled = back.disabled = fields.inert = true;
   issue.hidden = true;
   const button = next.textContent;

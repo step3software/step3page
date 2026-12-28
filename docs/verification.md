@@ -286,3 +286,7 @@ Local Edge preview covered all six sectors at 1440, 390, 320, 1024, 768 and 1280
 ## Short assessment and grouped savings report
 
 23 tests passed, including single-sided input, five-item limit, payroll grouping and one scenario across all tasks. Release build generated 22 static files. Local Edge checked the five-screen flow across six sectors at 320, 390, 768, 1024, 1280 and 1440 CSS pixels, empty selection, back navigation, keyboard selection, required and invalid email, grouped payroll, sample 40 hours at 25% and $30/hour, request handoff, reset and both existing demos. No live email or hosted release.
+
+## Automatic estimates
+
+24 tests passed, including revenue opt-out, headcount scaling, duplicate prevention, ignored client forecasts and email output. Release build produced 22 files. Local Edge covered six industries at 320, 390, 768, 1024, 1280 and 1440 CSS pixels, keyboard navigation, empty selection, back, email-only preview gate, invalid email, grouped payroll, dollar and hour ranges, reset, contact handoff and both demos. No live email or deployment.

@@ -16,7 +16,7 @@ function recommend(a) {
     const [key,,, title, action, check, brief] = matches[0];
     const combined = matches.length > 1;
     return {
-      key, brief, topic:title, title:combined ? group.title : title,
+      ...estimateGroup(a, matches), key, brief, topic:title, title:combined ? group.title : title,
       action:combined ? bundles[group.title] : action, check,
       ai:matches.some(r => r[7]) && !combined
     };
@@ -40,18 +40,43 @@ function recommend(a) {
 
 const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 
-function potential(estimate) {
-  const { hours, rate, percent } = estimate ?? {};
-  const valid = n => Number.isFinite(n) && n >= 0.01 && n <= 10000;
-  if (!valid(hours) || ![10,25,50].includes(percent) || (rate != null && !valid(rate))) return null;
-  const saved = hours * percent / 100;
-  const headline = saved < 1 ? fmt(saved * 60) + ' minutes' : fmt(saved) + (saved === 1 ? ' hour' : ' hours');
+// Planning assumptions for a 2–10 person business, not measured benchmarks.
+// Example upper bounds per month include four 30-minute reports, four
+// one-hour payroll reviews or twenty 15-minute schedule updates.
+// Use the largest component in each bundle so overlapping tasks count once.
+export const monthlyHours = {
+  dispatch:5, proof:3, coverage:5, claims:6, intake:4, close:3, stock:4,
+  orders:6, scope:4, budget:2, requests:3, handoff:2, leads:2, client:3,
+  costs:3, invoice:3, due:2, receipts:4, time:4, exceptions:2, approval:2,
+  transfer:5, report:2, documents:4, checks:2
+};
+const hourlyValue = 30;
+function estimateGroup(a, matches) {
+  const team = { solo:0.5, small:1, growing:2, mid:4, large:6 }[a.size];
+  // Revenue is a weak volume signal. Payroll depends on headcount alone.
+  const volume = { micro:0.8, small:0.9, medium:1, high:1.1, major:1.2, unknown:1 }[a.revenue];
+  const base = Math.max(...matches.map(([key]) =>
+    monthlyHours[key] * (['time','exceptions'].includes(key) ? 1 : volume)));
+  const low = Math.max(0.5, Math.round(base * team) / 2);
+  const high = Math.round(base * team * 2) / 2;
+  return { low, high, value:range(low, high) };
+}
+
+function range(low, high) {
+  return fmt(low) + '–' + fmt(high) + ' hrs/month · $' +
+    fmt(low * 12 * hourlyValue) + '–$' + fmt(high * 12 * hourlyValue) + '/year';
+}
+
+function potential(a, items) {
+  const sum = field => items.reduce((total,item) => total + (item[field] ?? 0), 0);
+  const [time, dollars] = range(sum('low'), sum('high')).split(' · ');
+  const factors = a.revenue === 'unknown' || items.every(i => !i.key || ['time','exceptions'].includes(i.key))
+    ? 'tasks and team size' : 'tasks, team size and revenue range';
   return {
-    headline: headline + ' per month',
-    annual: fmt(saved * 12) + ' hours per year' + (rate ? ' · $' + fmt(saved * rate * 12) + ' in annual staff capacity' : ''),
-    basis: 'This assumes a ' + percent + '% reduction across ' + fmt(hours) + ' staff hours per month' +
-      (rate ? ' at $' + fmt(rate) + '/hour' : '') +
-      ' for 12 months. Staff time recovered may not reduce payroll. Implementation costs are excluded.'
+    headline: time.replace('hrs/month','hours per month'),
+    annual: dollars + ' in staff time',
+    basis: 'Rough estimate based on your ' + factors + '. We count related tasks once and value time at $' +
+      hourlyValue + '/hour. Actual savings depend on volume and review time. Setup costs are excluded.'
   };
 }
 
@@ -62,12 +87,11 @@ export function assess(body) {
   const a = activeAnswers(body.answers ?? {});
   const questions = steps(a).slice(0,2).flatMap(([,list])=>list);
   if (questions.some(q => !a[q.id]) || !(a.work.length || a.problems.length)) return null;
-  const savings = potential(body.estimate);
-  if (!savings) return null;
+  const recommendations = recommend(a);
   return {
     profile: [sectors[a.sector], questions[1].options[a.size] + (a.size === 'solo' ? '' : ' people'),
-      questions[2].options[a.priority]].join(' · '),
-    savings, recommendations:recommend(a)
+      questions.find(q => q.id === 'priority').options[a.priority]].join(' · '),
+    savings:potential(a, recommendations), recommendations
   };
 }
 
@@ -77,7 +101,7 @@ export function reportText(report, followUp) {
     'Potential time savings — ' + headline, annual, basis,
     'Step3Software | ' + report.profile,
     ...report.recommendations.map((r,i) => [
-      (i + 1) + '. ' + r.title, r.action, 'First check: ' + r.check
+      (i + 1) + '. ' + r.title, ...(r.value ? [r.value] : []), r.action, 'First check: ' + r.check
     ].join('\n')),
     followUp ? 'You requested a conversation with Phillip about these findings.' : 'You have not requested a follow-up.',
     'Reply to discuss an implementation with Step3Software.'
