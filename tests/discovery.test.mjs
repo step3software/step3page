@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { profile, tasks, estimate } from '../api/questions.mjs';
+import { profile, tasks, estimate, taskPages, problems } from '../api/questions.mjs';
 import { assess, reportText } from '../api/report.mjs';
 import { handle } from '../api/handler.mjs';
 import { sendReport } from '../api/mail.mjs';
@@ -87,4 +87,27 @@ test('mail adapter fails closed and sends one plain text report only to the supp
     return {status:202};
   };
   await sendReport(body.email,'report',config,mock);
+});
+
+test('task follow-ups paginate by two and cover all ten tasks',()=>{
+  for(let i=1;i<=5;i++) {
+    const work=tasks.slice(0,i).map(t=>t[0]);
+    const pages=taskPages(work);
+    assert.deepEqual(pages.flat(),work);
+    assert.equal(pages.length,Math.ceil(i/2));
+    assert.ok(pages.every(p=>p.length<=2));
+  }
+  for(const [key] of tasks) {
+    const options=problems[key];
+    assert.ok([4,5].includes(options.length));
+    const ids=options.map(p=>p[0]);
+    const r=assess({...body,answers:{...answers,work:[key],problems:{[key]:ids}}});
+    for(const row of options) assert.ok(reportText(r,false).includes(row[2]));
+  }
+});
+
+test('only active problem IDs reach the report and multiple picks do not inflate savings',()=>{
+  const run=problems=>assess({...body,answers:{...answers,problems}});
+  for(const bad of [{client:['missing']},{time:['duplicate']},{time:['copy','copy']},{time:'copy'},null]) assert.equal(run(bad),null);
+  assert.deepEqual(run({time:['copy','missing'],invoice:['other']}).savings,assess(body).savings);
 });

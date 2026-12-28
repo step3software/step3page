@@ -4,7 +4,7 @@ The homepage assessment uses the visitor's operating practices to suggest checks
 
 ## Flow and data handling
 
-- Four screens. Industry, team size and annual revenue range (including opt-out) come first. Then ask for total weekly admin hours across the team and one to five tasks taking the most time. Show estimated time and annual labor value before requiring email for the full breakdown.
+- Five to seven screens. Industry, team size and annual revenue range (including opt-out) come first. Then ask for total weekly admin hours across the team and one to five tasks taking the most time. Show two selected tasks per page with four optional problem choices each plus Other. Send only selected IDs. Other notes (up to 180 characters) appear in the local printable report only. Tailor each action without multiplying savings by the number of issues. Show estimated time and annual labor value before requiring email for the full breakdown.
 - The build copies api/questions.mjs for the local estimate. Split 75% of reported hours equally among selected tasks, reserving 25% for other work. Apply task-specific low and high fractions, total before rounding, and value recovered hours at $30 for 52 weeks. These provisional assumptions need calibration. Profile fields describe the business and do not multiply the supplied workload.
 - Rank tasks by midpoint savings. Fill short lists with pilot checks that add no savings. The generated signals index supports contact links.
 - POST /api/assessment revalidates email syntax, active answers and opt-in. The server recomputes suggestions, estimates potential savings and prioritizes grouped recommendations. It makes no independent estimate of ROI. The API does not authenticate ownership of a mailbox.

@@ -294,3 +294,7 @@ Local Edge preview covered all six sectors at 1440, 390, 320, 1024, 768 and 1280
 ## Weekly admin workload
 
 24 tests passed. Release build produced 22 files. Local Edge covered all six industry options across 320, 390, 768, 1024, 1280 and 1440 CSS pixels. Verified keyboard input, back navigation retaining hours, empty selection, estimate before email, invalid email, three recommendations, matching preview and full results for 40 hours (6.5–13 weekly hours), reset, request handoff and both demos. No live delivery or deployment.
+
+## Task-specific follow-ups
+
+26 tests passed, covering all 40 problem actions, one to five tasks in pairs, invalid selections and unchanged savings totals. Release build produced 22 files. Edge at 320, 390, 768, 1024, 1280 and 1440 CSS pixels covered three tasks across two pages, multiple selections, required Other text, back navigation, preserved notes in the browser report, estimate before email, reset, handoff and demos. No live email or deployment.

@@ -1,4 +1,4 @@
-import { estimate, profile, weekly, tasks } from './questions.mjs';
+import { estimate, profile, weekly, tasks, problems } from './questions.mjs';
 import { rules } from './rules.mjs';
 
 function recommend(items) {
@@ -23,10 +23,20 @@ export function assess(body) {
   const a = body.answers;
   const result = estimate(a);
   if (!result || profile.some(q => typeof a[q.id] !== 'string' || !Object.hasOwn(q.options,a[q.id]))) return null;
+  const selected = a.problems === undefined ? {} : a.problems;
+  if (!selected || typeof selected !== 'object' || Array.isArray(selected) ||
+      Object.keys(selected).some(key => !a.work.includes(key))) return null;
+  for (const [key, ids] of Object.entries(selected)) {
+    if (!Array.isArray(ids) || new Set(ids).size !== ids.length ||
+        ids.some(id => id !== 'other' && !problems[key].some(row => row[0] === id))) return null;
+  }
   const items = result.items.map(({key, low, high}) => {
     const [,,,title,action,check,brief] = rules.find(row => row[0] === key && (key !== 'documents' || row[1] === 'sort'));
     const [,,min,max] = tasks.find(row => row[0] === key);
-    return {key, topic:title, title, action, check, brief,
+    const picks = selected[key] ?? [];
+    const changes = problems[key].filter(([id])=>picks.includes(id)).map(row=>row[2]);
+    return {key, topic:title, title, action:changes.join(' ') || action,
+      check:picks.includes('other') ? 'Walk through one example of the additional problem before deciding what to automate.' : check, brief,
       value: weekly(low,high) + ' (' + min + '–' + max + '% of task time)'};
   });
   return {

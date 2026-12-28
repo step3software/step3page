@@ -1,4 +1,4 @@
-import { profile, tasks, estimate } from './lib/questions.mjs';
+import { profile, tasks, estimate, problems, taskPages } from './lib/questions.mjs';
 
 const get = id => document.getElementById(id);
 const form = get('discovery');
@@ -9,9 +9,10 @@ const next = get('next-step');
 const issue = get('assessment-error');
 const output = get('full-report');
 const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-const answers = {work:[]};
+const answers = {work:[], problems:{}};
 const headings = ['Your business','How much admin time does your business require every week?', 'Where is that time going?', 'What could you save?'];
-const pages = headings.length - 1;
+const notes = {};
+let pages;
 let index = 0;
 let pending = false;
 
@@ -78,6 +79,41 @@ function renderQuestions() {
   fields.append(grid);
 }
 
+function renderProblems(keys) {
+  fields.append(node('p','Select all that apply. Skip any task that’s running smoothly.'));
+  for (const key of keys) {
+    const group = node('fieldset','','task-problems');
+    group.append(node('legend',tasks.find(t => t[0] === key)[1]));
+    const grid = node('div','','pick-grid');
+    const picks = answers.problems[key] ??= [];
+    for (const [id,text] of [...problems[key],['other','Other']]) {
+      const label = node('label',text);
+      const box = node('input');
+      Object.assign(box,{type:'checkbox',value:id,name:key,checked:picks.includes(id)});
+      box.onchange = () => {
+        if (box.checked) picks.push(id);
+        else picks.splice(picks.indexOf(id),1);
+        if (id === 'other') {
+          note.hidden = !box.checked;
+          input.disabled = !box.checked;
+          if (box.checked) input.focus();
+          else { delete notes[key]; input.value = ''; }
+        }
+      };
+      label.prepend(box);
+      grid.append(label);
+    }
+    const note = node('label','What else happens? Leave out names and private details.');
+    note.hidden = !picks.includes('other');
+    const input = node('input');
+    Object.assign(input,{type:'text',maxLength:180,required:true,pattern:'.*\\S.*',disabled:note.hidden,value:notes[key] ?? ''});
+    input.oninput = () => { notes[key] = input.value; };
+    note.append(input,node('small','Your note stays in this browser and appears on your printable report.'));
+    group.append(grid,note);
+    fields.append(group);
+  }
+}
+
 function gate() {
   const { savings } = estimate(answers);
   fields.append(node('strong',savings.headline),node('p',savings.annual));
@@ -101,14 +137,20 @@ function gate() {
 }
 
 function render(move = true) {
+  const groups = taskPages(answers.work);
+  pages = 3 + Math.max(1,groups.length);
+  get('assessment-progress').max = pages + 1;
   fields.replaceChildren();
   issue.hidden = true;
   back.hidden = index === 0;
   get('step-count').textContent = 'STEP ' + (index + 1) + ' OF ' + (pages + 1);
   get('assessment-progress').value = index + 1;
-  heading.textContent = headings[index];
-  if (index < pages) {
+  heading.textContent = headings[index < 3 ? index : 3];
+  if (index < 3) {
     renderQuestions();
+  } else if (index < pages) {
+    heading.textContent = 'What slows you down?';
+    renderProblems(groups[index - 3]);
   } else gate();
   next.textContent = index === pages ? (preview ? 'Preview full report' : 'Email my full report') :
     index === pages - 1 ? 'See my estimate →' : 'Continue →';
@@ -132,7 +174,8 @@ function showReport({ report, preview: local }) {
   const restart = node('button', 'New assessment', 'secondary');
   restart.onclick = () => {
     for (const key of Object.keys(answers)) delete answers[key];
-    Object.assign(answers, { work:[] });
+    Object.assign(answers, { work:[], problems:{} });
+    for (const key of Object.keys(notes)) delete notes[key];
     index = 0;
     output.hidden = true;
     output.replaceChildren();
@@ -146,6 +189,7 @@ function showReport({ report, preview: local }) {
   for (const [i,item] of recommendations.entries()) {
     const article = node('article');
     article.append(node('h3', (i+1) + '. ' + item.title), node('p',item.action));
+    if (notes[item.key]) article.append(node('p','Your note — ' + notes[item.key]));
     if (item.value) article.querySelector('h3').after(node('strong',item.value));
     const details = node('details');
     details.append(node('summary','First check'),node('p',item.check));
@@ -177,7 +221,13 @@ form.onsubmit = async event => {
   event.preventDefault();
   if (pending) return;
   if (index < pages) {
-    if (index === pages - 1 && !estimate(answers)) return warn('Choose at least one task.');
+    if (index === 2 && !estimate(answers)) return warn('Choose at least one task.');
+    if (index === 2) {
+      for (const key of Object.keys(answers.problems)) if (!answers.work.includes(key)) {
+        delete answers.problems[key];
+        delete notes[key];
+      }
+    }
     index++;
     render();
     return;

@@ -104,3 +104,11 @@
   #discovery .pick-grid { grid-template-columns: 1fr; gap: 6px; }
   #discovery .pick-grid label { padding: 9px 10px; min-height: 44px; }
 }
+
+#discovery .task-problems { min-width: 0; border: 0; margin: 0 0 18px; padding: 0; }
+#discovery .task-problems legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+#discovery .task-problems .pick-grid { gap: 6px; }
+#discovery .task-problems .pick-grid label { padding: 8px; min-height: 44px; }
+#discovery .task-problems > label { margin-top: 10px; }
+#discovery .task-problems [hidden] { display: none; }
+#full-report article { overflow-wrap: anywhere; }
