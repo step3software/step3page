@@ -84,7 +84,7 @@ test('production build resolves templates, links every local resource and produc
     assert.match(cto, /equity in your business/);
     assert.doesNotMatch(cto, /micro app|app level|\/contact\//i);
     assert.ok(homepage.includes('<h1>All the efficiency.<br><em>None of the slop.</em></h1>'));
-    assert.ok(homepage.includes('id="find-tasks">Find opportunities'));
+    assert.ok(homepage.includes('id="find-tasks">Start my assessment'));
     assert.ok(homepage.includes('href="#apps">Explore micro apps'));
     assert.match(homepage, /id="apps"[\s\S]*id="demos"[\s\S]*id="fractional-cto"/);
     assert.ok(cto.includes('mailto:contact@step3software.com?subject=Fractional%20CTO%20inquiry'));
@@ -94,16 +94,18 @@ test('production build resolves templates, links every local resource and produc
   } finally { await rm(output, { recursive: true, force: true }); }
 });
 
-test('Azure candidate stays on Free and configures static modules without adding an API or database', async () => {
+test('Azure candidate stays on Free and configures static modules with a same-origin assessment endpoint', async () => {
   const template = JSON.parse(await readFile(new URL('../infra/azure-static-web-app.json', import.meta.url)));
   assert.equal(template.resources.length, 1);
   assert.equal(template.resources[0].type, 'Microsoft.Web/staticSites');
   assert.deepEqual(template.resources[0].sku, { name: 'Free', tier: 'Free' });
   const config = JSON.parse(await readFile(new URL('../site/staticwebapp.config.json', import.meta.url)));
   assert.equal(config.mimeTypes['.mjs'], 'text/javascript');
-  assert.match(config.globalHeaders['Content-Security-Policy'], /connect-src 'none'/);
+  assert.match(config.globalHeaders['Content-Security-Policy'], /connect-src 'self'/);
+  assert.equal(config.platform.apiRuntime, 'node:22');
   const deployment = await readFile(new URL('../.github/workflows/deploy-azure.yml', import.meta.url), 'utf8');
   assert.match(deployment, /workflow_dispatch/);
+  assert.match(deployment, /api_location: api/);
   assert.doesNotMatch(deployment, /^\s+(push|pull_request):/m);
   assert.match(deployment, /github.ref == 'refs\/heads\/master'/);
 });

@@ -2,7 +2,7 @@
 
 Website for custom microsoftware and fractional CTO services at step3software.com, with Basic, Moderate and Complex app levels and two working browser-local examples. [Product scope](docs/product-offer.md) defines the levels and request flow.
 
-Visitors can compare recurring administrative work in the [opportunity finder](docs/product-offer.md) and open a suggested micro app brief without sharing staff hours.
+The [adaptive business assessment](docs/assessment.md) previews opportunities locally. An email address is required for the server-generated report. Local previews use a fictional address and never send mail.
 
 ## Run locally
 
@@ -27,6 +27,7 @@ Open http://127.0.0.1:4173. The build resolves common page navigation and writes
 | Form mappings and validation | site/lib/automation.mjs | npm test |
 | Simulated portal state | site/demos/form-automation/app.mjs | Preview, fill, stale edit, invalid, reset |
 | App requirements and email draft | site/contact/index.html, site/contact/app.mjs; destination in site/site-config.json | node --test tests/contact.test.mjs; browser validation and keyboard request |
+| Assessment and delivery | site/discovery.mjs, api/, scripts/serve.mjs | node --test tests/discovery.test.mjs |
 | Static output and local preview | scripts/build.mjs, scripts/serve.mjs | npm test; npm run build:release |
 
 The business demos use wholly fictional records and run in the browser. No sample inputs leave the browser; there are no third-party runtime scripts, analytics, accounts, paid APIs or database. The contact helper opens the visitor's email app and does not send a message itself.

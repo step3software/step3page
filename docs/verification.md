@@ -276,3 +276,9 @@ Ran npm test (16 passed), npm run build:release (17 files), and git diff --check
 ## Opportunity discovery
 
 npm test passed all 18 tests. npm run build:release generated 20 files. git diff --check passed. Local Edge at widths 320, 390, 768, 1024 and 1440 exercised empty selection, keyboard task choice, invalid and optional estimates, sorting and annualization, editing, reset, five-task selection, no horizontal overflow, prefilled reconciliation request, invalid task fallback, Basic App, Help me choose and Fractional CTO navigation. Checked that estimates were absent from the handoff URL. At 320 and 1440, both demos passed keyboard success, invalid input and reset checks. Reviewed desktop and narrow screenshots. No email sent or deployment.
+
+## Adaptive business assessment
+
+npm test passed 23 checks, including browser-independent branch filtering, empty matches, economic scenarios, server-side validation, rate limiting, mocked Graph acceptance and failure handling. npm run build:release produced 22 static files plus a separately versioned api source directory.
+
+Local Edge preview covered all six sectors at 1440, 390, 320, 1024, 768 and 1280 px. Checked required fields, solo and payroll branching, removing a follow-up by changing an earlier answer, missing and malformed email, preview/report agreement, fictional request handoff, reset, optional invalid then corrected capacity estimates, print media visibility and reflow. Both demos passed keyboard success, invalid and reset paths at 320 and 1440. Reviewed screenshots of the assessment and report. No production deployment, mailbox access, external mail, actual PDF output or hosted Azure execution tested.

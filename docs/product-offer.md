@@ -1,16 +1,14 @@
 # Microsoftware product offer
 
-The headline “All the efficiency. None of the slop.” introduces AI-assisted development. The primary action now opens a local opportunity finder. The invoice example remains in the demo section.
+The headline “All the efficiency. None of the slop.” introduces AI-assisted development. The primary action now opens an adaptive business assessment. The invoice example remains in the demo section.
 
 ## Opportunity discovery
 
-Visitors choose one or more tasks and may estimate monthly staff hours per task. Rank by current effort with unknowns last, keeping the same order for ties. Show time at current volume for twelve comparable months, with no savings projection. Each recommendation offers a first check, an editable brief, and a demo where available. Only the catalog key and Help me choose topic pass to the request page. Do not store, transmit or add hours to the draft. A request still requires the visitor to send their own email.
-
-The task catalog and effort rules live in site/lib/discovery.mjs, the finder in site/discovery.mjs, and the editable handoff in site/contact/discovery.mjs. Tests live in tests/discovery.test.mjs and tests/demos.test.mjs. The original implementation boundaries below describe the earlier product release.
+Visitors describe how their organization works. The [assessment](assessment.md) provides a local preview followed by an email-gated report and workflow-specific micro app requests. The original implementation boundaries below describe the earlier product release.
 
 ## Product paths
 
- Explain where exact rules work and where AI suggestions merit staff review. Keep all three product levels, the working demos and the Help me choose path.
+Explain where exact rules work and where AI suggestions merit staff review. Keep all three product levels, the working demos and the Help me choose path.
 
 Custom micro apps lead the homepage and navigation. After the app request, a standalone Fractional CTO section offers hands-on administrative automation. Phillip identifies opportunities and implements them personally for equity or another negotiated arrangement. His consulting and clinic experience and payroll workflow illustrate the work. The inquiry link uses the configured email with a prefilled subject, independent of the app requirements form.
 

@@ -35,15 +35,3 @@ export const tasks = [
     check: 'Compare the source file with the required import format. Identify which corrections recur every time.'
   }
 ];
-
-// Monthly staff effort is a baseline, independent of any future savings.
-export function rankTasks(entries) {
-  return entries.map(({ id, hours }) => {
-    const task = tasks.find(item => item.id === id);
-    const monthly = hours === '' ? null : Number(hours);
-    if (!task || (monthly !== null && (!Number.isFinite(monthly) || monthly <= 0 || monthly > 10000))) {
-      throw new RangeError('Check the task and hours.');
-    }
-    return { ...task, monthly };
-  }).sort((a, b) => (b.monthly ?? 0) - (a.monthly ?? 0));
-}

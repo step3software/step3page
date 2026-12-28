@@ -1,109 +1,236 @@
-import { tasks, rankTasks } from './lib/discovery.mjs';
+import { steps, activeAnswers } from './lib/questions.mjs';
+import { signals } from './lib/signals.mjs';
 
-const form = document.querySelector('#discovery');
-const panels = [...form.querySelectorAll('fieldset')];
-const choices = document.querySelector('#task-options');
-const estimates = document.querySelector('#task-hours');
-const results = document.querySelector('#task-results');
-const error = document.querySelector('#task-error');
-const next = document.querySelector('#next-step');
-const back = document.querySelector('#previous-step');
-let step = 0;
+const get = id => document.getElementById(id);
+const form = get('discovery');
+const fields = get('questions');
+const heading = get('section-title');
+const back = get('previous-step');
+const next = get('next-step');
+const issue = get('assessment-error');
+const output = get('full-report');
+const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const answers = {};
+const pages = steps({}).length;
+let index = 0;
+let pending = false;
 
-function element(tag, text) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  return node;
+function node(tag, text = '', className = '') {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  return el;
 }
 
-for (const task of tasks) {
-  const box = document.createElement('input');
-  box.type = 'checkbox';
-  box.value = task.id;
-  const choice = element('label', task.label);
-  choice.prepend(box);
-  choices.append(choice);
-
-  const hours = document.createElement('input');
-  Object.assign(hours, { type: 'number', min: '0.01', max: '10000', step: '0.01', inputMode: 'decimal', placeholder: 'Hours' });
-  const row = element('label', task.label);
-  row.append(hours);
-  estimates.append(row);
-  box.addEventListener('change', () => { error.hidden = true; });
+function link(label, href) {
+  const a = node('a', label);
+  a.href = href;
+  return a;
 }
 
-function show(index) {
-  step = index;
-  panels.forEach((panel, i) => { panel.hidden = panel.disabled = i !== step; });
-  document.querySelector('#step-count').textContent = 'STEP ' + (step + 1) + ' OF 3';
-  next.textContent = ['Estimate time →', 'See opportunities →', 'Start over'][step];
-  back.hidden = step === 0;
-  const heading = panels[step].querySelector('h2');
-  heading.focus({ preventScroll: true });
-  if (form.getBoundingClientRect().top < 0 || form.getBoundingClientRect().bottom > innerHeight) {
-    form.scrollIntoView({ block: 'start' });
-  }
+function select(id, title, options, placeholder = 'Choose an answer') {
+  const label = node('label', title);
+  const input = node('select');
+  input.id = id;
+  input.required = true;
+  input.add(new Option(placeholder, ''));
+  for (const [value, caption] of Object.entries(options)) input.add(new Option(caption, value));
+  input.value = answers[id] ?? '';
+  label.append(input);
+  return label;
 }
 
-function render(entries) {
-  results.replaceChildren();
-  const ranked = rankTasks(entries);
-  const hasHours = ranked.some(task => task.monthly !== null);
-  document.querySelector('#basis').textContent = hasHours
-    ? 'Ordered by current staff time, with unrated tasks last. Annual hours assume 12 similar months. Actual savings depend on the work that remains.'
-    : 'Try these checks before commissioning a build. You can go back and add hours to compare effort.';
-  for (const [i, task] of ranked.entries()) {
-    const item = document.createElement('details');
-    item.open = i === 0;
-    const summary = element('summary', task.title);
-    if (task.monthly !== null) {
-      summary.append(element('span', task.monthly + ' h/mo'));
-      item.append(element('p', 'Current effort: ' + (12 * task.monthly).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' staff hours per year.'));
+function renderQuestions(changed) {
+  const list = steps(answers)[index][1];
+  for (const old of [...fields.querySelectorAll('select')]) {
+    if (!list.some(q => q.id === old.id)) {
+      delete answers[old.id];
+      old.parentElement.remove();
     }
-    item.prepend(summary);
-    item.append(element('p', task.outcome), element('p', task.check));
-    const request = element('a', 'Request this micro app');
-    request.href = '/contact/?topic=Help%20me%20choose&task=' + task.id;
-    item.append(request);
-    if (task.demo) {
-      const demo = element('a', 'Try the demo');
-      demo.href = task.demo;
-      item.append(demo);
-    }
-    results.append(item);
   }
-}
-
-back.addEventListener('click', () => show(step - 1));
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (step === 2) {
-    form.reset();
-    results.replaceChildren();
-    show(0);
-    return;
-  }
-  const selected = [];
-  [...choices.querySelectorAll('input')].forEach((box, i) => {
-    const row = estimates.children[i];
-    row.hidden = !box.checked;
-    const input = row.querySelector('input');
-    input.disabled = !box.checked;
-    if (box.checked) selected.push({ id: box.value, hours: input.value });
+  list.forEach((q, i) => {
+    if (get(q.id)) return;
+    const label = select(q.id, q.label, q.options);
+    label.querySelector('select').addEventListener('change', event => {
+      answers[q.id] = event.target.value;
+      renderQuestions(true);
+    });
+    fields.insertBefore(label, fields.children[i] ?? null);
   });
-  if (!selected.length) {
-    error.hidden = false;
-    choices.querySelector('input').focus();
+  if (changed) issue.hidden = true;
+}
+
+function gate() {
+  const matches = signals.filter(([id, choices]) => choices.split(' ').includes(answers[id]))
+    .sort((a,b) => Number(b[2] === answers.priority) - Number(a[2] === answers.priority));
+  const first = matches.slice(0,3).map(m => m[3]).join(' · ');
+  heading.textContent = matches.length ? matches.length + (matches.length === 1 ? ' opportunity' : ' opportunities') + ' to explore' : 'Your operations review';
+  fields.append(node('p', first || 'No clear gaps surfaced. Your report includes checks to run before investing in new software.', 'signal'));
+  if (matches.length) {
+    const details = node('details');
+    details.append(node('summary', 'Estimate the value of staff time (optional)'));
+    const choices = Object.fromEntries(matches.map(([id,,, title]) => [id,title]));
+    const choice = select('focus-task', 'Choose one process', choices);
+    const picker = choice.querySelector('select');
+    picker.value = matches[0][0];
+    details.append(choice);
+    for (const [id, title] of [['hours','Current staff hours per month'], ['remaining','Hours per month if improved, including review'], ['rate','Hourly labor cost in USD (optional)']]) {
+      const label = node('label', title);
+      const input = node('input');
+      Object.assign(input, { type: 'number', id, min: id === 'remaining' ? '0' : '0.01', max: '10000', step: '0.01', inputMode: 'decimal' });
+      label.append(input);
+      details.append(label);
+    }
+    picker.addEventListener('change', () => details.querySelectorAll('input').forEach(input => { input.value = ''; }));
+    fields.append(details);
+  }
+  const address = node('label', 'Email address for the full report');
+  const input = node('input');
+  Object.assign(input, { id:'email', type:'email', required:true, maxLength:254, autocomplete:'email', placeholder:'you@company.com' });
+  address.append(input);
+  fields.append(address);
+  if (!preview) {
+    const label = node('label','I’d like Phillip to contact me about implementation.', 'permission');
+    const opt = node('input');
+    Object.assign(opt, { id:'follow-up', type:'checkbox' });
+    label.prepend(opt);
+    fields.append(label);
+  }
+  fields.append(node('p', preview ? 'Local preview. Use a fictional address. No email is sent or saved.' :
+    'Submitting sends your answers and email to Step3Software for this assessment. Microsoft 365 delivers the report and keeps a copy in our sent mail. No newsletter signup.'));
+}
+
+function render(move = true) {
+  fields.replaceChildren();
+  issue.hidden = true;
+  back.hidden = index === 0;
+  get('step-count').textContent = 'STEP ' + (index + 1) + ' OF ' + (pages + 1);
+  get('assessment-progress').value = index + 1;
+  if (index < pages) {
+    heading.textContent = steps(answers)[index][0];
+    renderQuestions(false);
+  } else gate();
+  next.textContent = index === pages ? (preview ? 'Preview full report' : 'Email my full report') :
+    index === pages - 1 ? 'Preview opportunities →' : 'Continue →';
+  if (move) {
+    heading.focus({ preventScroll: true });
+    if (form.getBoundingClientRect().top < 0 || form.getBoundingClientRect().bottom > innerHeight) form.scrollIntoView();
+  }
+}
+
+function showReport({ report, preview: local }) {
+  const intro = node('div', '', 'report-intro');
+  const title = node('h2', 'Your automation plan');
+  title.tabIndex = -1;
+  intro.append(node('p', local ? 'LOCAL PREVIEW · NO EMAIL SENT' : 'REPORT ACCEPTED FOR EMAIL DELIVERY', 'eyebrow'),
+    title, node('p', report.profile, 'lead'), node('p', report.order));
+  if (report.scenario) intro.append(node('p', report.scenario, 'scenario'));
+  const actions = node('div', '', 'actions');
+  const print = node('button', 'Print or save PDF');
+  print.onclick = () => window.print();
+  const restart = node('button', 'New assessment', 'secondary');
+  restart.onclick = () => {
+    for (const key of Object.keys(answers)) delete answers[key];
+    index = 0;
+    output.hidden = true;
+    output.replaceChildren();
+    form.closest('.hero').hidden = false;
+    render();
+  };
+  actions.append(print, restart);
+  intro.append(actions);
+  const content = node('div');
+  if (report.recommendations.length) {
+    const first = report.recommendations[0];
+    intro.insertBefore(node('p', 'Start with ' + first.title.toLowerCase() + '. ' + first.check, 'start-here'), actions);
+  }
+  content.append(node('h3', 'Before you invest'));
+  const list = node('ul');
+  for (const tip of report.guidance) list.append(node('li', tip));
+  content.append(list);
+  for (const [i, item] of report.recommendations.entries()) {
+    const article = node('article');
+    article.append(node('p', item.ai ? 'OPTIONAL AI · HUMAN REVIEW' : 'RULE-BASED AUTOMATION', 'eyebrow'),
+      node('h3', (i + 1) + '. ' + item.title), node('p', item.evidence, 'evidence'),
+      node('p', item.action), node('strong','First check'), node('p', item.check),
+      link('Discuss this workflow', '/contact/?topic=Help%20me%20choose&opportunity=' + encodeURIComponent(item.title)));
+    if (item.key === 'invoice') article.append(link('Try invoice matching', '/demos/reconciliation/'));
+    if (item.key === 'transfer' && item.brief === 'entry') article.append(link('Try form automation', '/demos/form-automation/'));
+    content.append(article);
+  }
+  output.replaceChildren(intro, content);
+  form.closest('.hero').hidden = true;
+  output.hidden = false;
+  title.focus({ preventScroll:true });
+  output.scrollIntoView();
+}
+
+function warn(message) {
+  issue.textContent = message;
+  issue.hidden = false;
+  issue.focus();
+}
+
+back.onclick = () => { if (index && !pending) { index--; render(); } };
+form.addEventListener('input', () => { issue.hidden = true; });
+form.addEventListener('invalid', event => {
+  const details = event.target.closest('details');
+  if (details) details.open = true;
+}, true);
+
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (pending) return;
+  if (index < pages) {
+    const clean = activeAnswers(answers);
+    for (const key of Object.keys(answers)) if (!Object.hasOwn(clean, key)) delete answers[key];
+    index++;
+    render();
     return;
   }
-  if (step === 1) render(selected);
-  show(step + 1);
-});
+  let estimate = null;
+  if (get('hours') && ['hours','remaining','rate'].some(id => get(id).value !== '')) {
+    const hours = get('hours').valueAsNumber;
+    const remaining = get('remaining').valueAsNumber;
+    if (!hours || !(remaining <= hours)) {
+      fields.querySelector('details').open = true;
+      return warn('Enter current hours and remaining hours between zero and the current total, or clear all estimates.');
+    }
+    estimate = { key:get('focus-task').value, hours, remaining, rate:get('rate').valueAsNumber || null };
+  }
+  const body = { answers:activeAnswers(answers), estimate, email:get('email').value.trim(), followUp:get('follow-up')?.checked ?? false };
+  pending = next.disabled = back.disabled = fields.inert = true;
+  issue.hidden = true;
+  const button = next.textContent;
+  next.textContent = 'Preparing report…';
+  try {
+    const response = await fetch('/api/assessment', { method:'POST', headers:{ 'Content-Type':'application/json' },
+      body:JSON.stringify(body), signal:AbortSignal.timeout(20000) });
+    if (response.status === 400) return warn('Check your email address and answers, then try again.');
+    if (response.status === 429) return warn('Report requests are limited. Check your inbox or try again in an hour.');
+    if (!response.ok) throw Error();
+    showReport(await response.json());
+    fields.replaceChildren();
+  } catch {
+    warn('We could not confirm delivery. Your answers are still here. Check your inbox before retrying or contact Phillip.');
+  } finally {
+    pending = next.disabled = back.disabled = fields.inert = false;
+    next.textContent = button;
+  }
+};
+
+render(false);
 form.hidden = false;
-const start = document.querySelector('#find-tasks');
-start.href = '#discovery';
-start.addEventListener('click', () => {
-  const target = panels[step].querySelector('input:enabled, summary');
-  target?.focus({ preventScroll: true });
+get('find-tasks').href = '#discovery';
+function locate() {
+  if (!output.hidden) output.scrollIntoView();
+  else {
+    form.scrollIntoView();
+    fields.querySelector('select,input')?.focus({ preventScroll: true });
+  }
+}
+for (const anchor of document.querySelectorAll('a[href$="#discovery"]')) anchor.addEventListener('click', event => {
+  event.preventDefault();
+  locate();
 });
-if (location.hash === '#discovery') form.scrollIntoView({ block: 'start' });
+if (location.hash === '#discovery') locate();

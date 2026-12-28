@@ -1,3 +1,4 @@
+import { rules } from '../api/rules.mjs';
 import { tmpdir } from 'node:os';
 import { cp, mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { resolve, join, relative, dirname, basename } from 'node:path';
@@ -9,7 +10,7 @@ export async function build({ release = false, output = join(root, 'dist') } = {
   const config = JSON.parse(await readFile(join(root, 'site/site-config.json'), 'utf8'));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email ?? '')) throw new Error('Configure a real contact email before building.');
   if (new URL(config.origin).protocol !== 'https:') throw new Error('The canonical origin must use HTTPS.');
-  const header = '<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Step3Software home"><img src="/assets/logo.svg" alt="" width="154" height="78"></a><nav aria-label="Main navigation"><a href="/#discovery">Discover</a><a href="/#apps">Apps</a><a href="/#demos">Demos</a><a href="/#fractional-cto">Fractional CTO</a><a class="nav-contact" href="/contact/">Request an app</a></nav></div></header>';
+  const header = '<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Step3Software home"><img src="/assets/logo.svg" alt="" width="154" height="78"></a><nav aria-label="Main navigation"><a href="/#discovery">Assessment</a><a href="/#apps">Apps</a><a href="/#demos">Demos</a><a href="/#fractional-cto">Fractional CTO</a><a class="nav-contact" href="/contact/">Request an app</a></nav></div></header>';
   const footer = '<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/" aria-label="Step3Software home"><img src="/assets/logo.svg" alt="" width="124" height="63"></a><p>Custom micro apps and fractional CTO services.</p><a href="mailto:' + escape(config.email) + '">' + escape(config.email) + '</a></div></footer>';
   output = resolve(output);
   const expected = join(root, 'dist');
@@ -19,6 +20,9 @@ export async function build({ release = false, output = join(root, 'dist') } = {
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   await cp(join(root, 'site'), output, { recursive: true });
+  await cp(join(root, 'api/questions.mjs'), join(output, 'lib/questions.mjs'));
+  const signals = rules.map(([id, choices, goal, title,,, brief]) => [id, choices, goal, title, brief]);
+  await writeFile(join(output, 'lib/signals.mjs'), 'export const signals = ' + JSON.stringify(signals) + ';\n');
   const files = [];
   async function walk(folder) { for (const entry of await readdir(folder, { withFileTypes: true })) {
     const path = join(folder, entry.name);
