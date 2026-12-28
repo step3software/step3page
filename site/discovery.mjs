@@ -1,5 +1,4 @@
-import { steps, activeAnswers, shortlist } from './lib/questions.mjs';
-import { signals } from './lib/signals.mjs';
+import { profile, tasks, estimate } from './lib/questions.mjs';
 
 const get = id => document.getElementById(id);
 const form = get('discovery');
@@ -10,8 +9,9 @@ const next = get('next-step');
 const issue = get('assessment-error');
 const output = get('full-report');
 const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-const answers = {work:[], problems:[]};
-const pages = steps({}).length;
+const answers = {work:[]};
+const headings = ['Your business','How much admin time does your business require every week?', 'Where is that time going?', 'What could you save?'];
+const pages = headings.length - 1;
 let index = 0;
 let pending = false;
 
@@ -41,26 +41,36 @@ function select(id, title, options, placeholder = 'Choose an answer') {
 }
 
 function renderQuestions() {
-  const list = steps(answers)[index][1];
-  if (index < 2) {
-    for (const q of list) {
+  if (index === 0) {
+    for (const q of profile) {
       const label = select(q.id, q.label, q.options);
       label.querySelector('select').onchange = event => { answers[q.id] = event.target.value; };
       fields.append(label);
     }
     return;
   }
-  const key = index === 2 ? 'work' : 'problems';
-  fields.append(node('p', index === 2
-    ? 'Select all that apply, or continue to the problems you see.'
-    : answers.work.length ? 'Select any that apply, or continue with just your tasks.' : 'Select at least one issue, or go back to choose a task.'));
-  const grid = node('div', '', 'pick-grid');
-  for (const [id,,text] of list) {
-    const label = node('label', text);
+  if (index === 1) {
+    fields.append(node('p','Count everyone’s time, including yours. For example, three people doing two hours each adds up to six hours.'));
+    const label = node('label','Total hours in a typical week');
+    const input = node('input');
+    Object.assign(input,{type:'number',id:'hours',required:true,min:'0.5',max:'100000',step:'0.5',inputMode:'decimal',value:answers.hours ?? ''});
+    input.oninput = () => { answers.hours = input.valueAsNumber; };
+    label.append(input);
+    fields.append(label);
+    return;
+  }
+  fields.append(node('p','Pick up to five tasks that take the most time.'));
+  const grid = node('div','','pick-grid');
+  for (const [id,text] of tasks) {
+    const label = node('label',text);
     const box = node('input');
-    Object.assign(box, {type:'checkbox', value:id, checked:answers[key].includes(id)});
+    Object.assign(box,{type:'checkbox',value:id,checked:answers.work.includes(id)});
     box.onchange = () => {
-      answers[key] = [...grid.querySelectorAll(':checked')].map(input => input.value);
+      if (box.checked && answers.work.length === 5) {
+        box.checked = false;
+        return warn('Choose up to five tasks. Uncheck one to add another.');
+      }
+      answers.work = [...grid.querySelectorAll(':checked')].map(input => input.value);
     };
     label.prepend(box);
     grid.append(label);
@@ -69,10 +79,11 @@ function renderQuestions() {
 }
 
 function gate() {
-  const matches = shortlist(answers, signals);
-  heading.textContent = 'Get your savings estimate';
-  fields.append(node('p', 'Your plan covers ' + matches.slice(0, 2).map(m => m.title.toLowerCase()).join(' and ') +
-    (matches.length > 2 ? ', plus other opportunities.' : '.')));
+  const { savings } = estimate(answers);
+  fields.append(node('strong',savings.headline),node('p',savings.annual));
+  const details = node('details');
+  details.append(node('summary','How we estimated this'),node('p',savings.basis));
+  fields.append(details, node('p','Get the breakdown by task and what to automate first.'));
   const address = node('label', 'Email address for the full report');
   const input = node('input');
   Object.assign(input, { id:'email', type:'email', required:true, maxLength:254, autocomplete:'email', placeholder:'you@company.com' });
@@ -95,12 +106,12 @@ function render(move = true) {
   back.hidden = index === 0;
   get('step-count').textContent = 'STEP ' + (index + 1) + ' OF ' + (pages + 1);
   get('assessment-progress').value = index + 1;
+  heading.textContent = headings[index];
   if (index < pages) {
-    heading.textContent = steps(answers)[index][0];
     renderQuestions();
   } else gate();
   next.textContent = index === pages ? (preview ? 'Preview full report' : 'Email my full report') :
-    index === pages - 1 ? 'Continue →' : 'Continue →';
+    index === pages - 1 ? 'See my estimate →' : 'Continue →';
   if (move) {
     heading.focus({ preventScroll: true });
     if (form.getBoundingClientRect().top < 0 || form.getBoundingClientRect().bottom > innerHeight) form.scrollIntoView();
@@ -121,7 +132,7 @@ function showReport({ report, preview: local }) {
   const restart = node('button', 'New assessment', 'secondary');
   restart.onclick = () => {
     for (const key of Object.keys(answers)) delete answers[key];
-    Object.assign(answers, { work:[], problems:[] });
+    Object.assign(answers, { work:[] });
     index = 0;
     output.hidden = true;
     output.replaceChildren();
@@ -166,17 +177,12 @@ form.onsubmit = async event => {
   event.preventDefault();
   if (pending) return;
   if (index < pages) {
-    const clean = activeAnswers(answers);
-    if (index === pages - 1 && !(clean.work.length || clean.problems.length)) {
-      return warn('Choose a problem here or go back to select a task.');
-    }
-    Object.assign(answers, clean);
-    for (const key of Object.keys(answers)) if (!Object.hasOwn(clean, key)) delete answers[key];
+    if (index === pages - 1 && !estimate(answers)) return warn('Choose at least one task.');
     index++;
     render();
     return;
   }
-  const body = { answers:activeAnswers(answers), email:get('email').value.trim(), followUp:get('follow-up')?.checked ?? false };
+  const body = { answers, email:get('email').value.trim(), followUp:get('follow-up')?.checked ?? false };
   pending = next.disabled = back.disabled = fields.inert = true;
   issue.hidden = true;
   const button = next.textContent;

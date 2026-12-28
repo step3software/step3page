@@ -290,3 +290,7 @@ Local Edge preview covered all six sectors at 1440, 390, 320, 1024, 768 and 1280
 ## Automatic estimates
 
 24 tests passed, including revenue opt-out, headcount scaling, duplicate prevention, ignored client forecasts and email output. Release build produced 22 files. Local Edge covered six industries at 320, 390, 768, 1024, 1280 and 1440 CSS pixels, keyboard navigation, empty selection, back, email-only preview gate, invalid email, grouped payroll, dollar and hour ranges, reset, contact handoff and both demos. No live email or deployment.
+
+## Weekly admin workload
+
+24 tests passed. Release build produced 22 files. Local Edge covered all six industry options across 320, 390, 768, 1024, 1280 and 1440 CSS pixels. Verified keyboard input, back navigation retaining hours, empty selection, estimate before email, invalid email, three recommendations, matching preview and full results for 40 hours (6.5–13 weekly hours), reset, request handoff and both demos. No live delivery or deployment.

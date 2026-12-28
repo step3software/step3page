@@ -1,7 +1,7 @@
 // Each rule ties a specific response to a bounded suggestion and a way to test it.
 // Columns: question, matching choices, goal, title, proposed change, first check, brief, AI.
 export const rules = [
-  ['dispatch','calls sheet','time','Schedule changes','Send each crew only its changed assignments and flag unconfirmed updates for dispatch.','Check whether your scheduler already supports change notifications.','reports'],
+  ['dispatch','calls sheet','time','Schedule changes','Send a notice when a booking changes and flag anyone who hasn’t confirmed.','Check whether your scheduler already supports change notifications.','reports'],
   ['proof','messages paper none','quality','Visit completion','Collect a short closeout form against each job ID. Show supervisors visits without confirmation.','Compare one day of scheduled visits with completion records.','entry'],
   ['coverage','excel manual','quality','Authorization tracking','Compare authorized units with completed and booked visits. Flag potential overruns for authorized staff.','Verify renewal dates and units against the authoritative source.','reports'],
   ['claims','manual adhoc','cash','Claim follow-up','Group rejected claims by reason, age and assigned reviewer. Keep resubmission with billing staff.','Check one rejection report for stable reason codes.','reports'],
@@ -20,7 +20,7 @@ export const rules = [
   ['invoice','compare trust','cash','Unbilled work','Match billable activity with invoice lines. Flag gaps, duplicates and partial charges before invoicing.','Compare a closed period by job ID, allowing for billing delays.','invoices'],
   ['due','list late','cash','Overdue balances','Prepare reminders by invoice age, excluding disputed or recently paid items.','Look for aging and reminder settings in your accounting system.','reports'],
   ['receipts','manual export','cash','Payment reconciliation','Match deposits with open items and send split payments or fee differences to a reviewer.','Check whether bank feeds already support your common matches.','invoices'],
-  ['time','paper copy','time','Timesheet preparation','Collect approved hours in one format and generate a payroll import file.','Confirm required columns with your payroll provider.','payroll'],
+  ['time','paper copy','time','Payroll preparation','Flag missing shifts and duplicate entries, then send approved hours to payroll in one file.','Confirm required columns with your payroll provider.','payroll'],
   ['exceptions','manual late','quality','Payroll exceptions','Flag missing shifts, duplicate time and unusual hours before a person approves payroll.','Test the rules against a closed pay period.','payroll'],
   ['approval','owner email','owner','Approval routing','Route routine items to designated reviewers and reserve exceptions for the owner.','Document who can approve each type of request.','reports'],
   ['transfer','copy','time','Repeated data entry','Map shared fields once and prepare records for review before submission.','Look for existing import tools in the receiving system.','entry'],

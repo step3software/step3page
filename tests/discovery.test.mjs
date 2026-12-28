@@ -1,77 +1,47 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { activeAnswers, steps, sectors, shortlist } from '../api/questions.mjs';
-import { rules } from '../api/rules.mjs';
-import { assess, reportText, monthlyHours } from '../api/report.mjs';
+import { profile, tasks, estimate } from '../api/questions.mjs';
+import { assess, reportText } from '../api/report.mjs';
 import { handle } from '../api/handler.mjs';
 import { sendReport } from '../api/mail.mjs';
-import { tasks } from '../site/lib/discovery.mjs';
 
-function answers(overrides = {}) {
-  const a = { sector:'field', size:'growing', priority:'cash', work:['time'], problems:['exceptions'], ...overrides };
-  for (const [, list] of steps(a).slice(0,2)) for (const q of list) a[q.id] ??= Object.keys(q.options)[0];
-  return activeAnswers(a);
-}
-const body = { answers:answers(), email:'owner@example.test', followUp:false };
+const answers = { sector:'field',size:'growing',revenue:'medium',hours:40,work:['time','invoice','report'] };
+const body = { answers, email:'owner@example.test', followUp:false };
 const req = { method:'POST', headers:{'content-type':'application/json'}, body };
 
-test('six industries, two dropdown steps, two multi-select steps, five recommendations maximum', () => {
-  const branches = new Set();
-  for (const sector of Object.keys(sectors)) {
-    const a = answers({sector});
-    const flow = steps(a);
-    assert.deepEqual(flow.map(x=>x[1].length),[3,3,8,8]);
-    branches.add(flow[1][1][0].id);
-    a.work = flow[2][1].map(row=>row[0]);
-    a.problems = flow[3][1].map(row=>row[0]);
-    const r = assess({...body, answers:a});
-    assert.equal(r.recommendations.length,5);
-    assert.equal(new Set(r.recommendations.map(item=>item.title)).size,5);
-    assert.equal(r.recommendations[0].title,'Billing and collections');
-    assert.equal(shortlist(a,rules).length,5);
-  }
-  assert.equal(branches.size,6);
-  for (const row of rules) assert.ok(tasks.some(t=>t.id === row[6]));
+test('industry, team size and revenue remain the opening profile',()=>{
+  assert.deepEqual(profile.map(q=>q.id),['sector','size','revenue']);
+  for(const q of profile) assert.equal(assess({...body,answers:{...answers,[q.id]:'invalid'}}),null);
+  for(const sector of Object.keys(profile[0].options)) assert.ok(assess({...body,answers:{...answers,sector,revenue:'unknown'}}));
 });
 
-test('payroll grouped once, stale industry and team-specific answers ignored',()=>{
+test('weekly workload and checklist are validated on the server',()=>{
+  for(const hours of [undefined,NaN,'10',-1,0,1.1,100001]) assert.equal(assess({...body,answers:{...answers,hours}}),null);
+  for(const work of [[],['time','time'],['bad'],tasks.slice(0,6).map(t=>t[0])]) assert.equal(assess({...body,answers:{...answers,work}}),null);
+});
+
+test('preview and email share one weekly workload and rank by time recovered',()=>{
   const r=assess(body);
-  assert.equal(r.recommendations.length,3);
-  assert.equal(r.recommendations.filter(x=>x.title==='Payroll improvements').length,1);
-  const changed=answers({sector:'health',size:'solo',dispatch:'calls'});
-  assert.ok(!changed.dispatch);
-  assert.deepEqual(changed.work,[]);
-  assert.deepEqual(changed.problems,[]);
-  assert.equal(assess({...body,answers:changed}),null);
-  assert.equal(assess({...body,answers:{...body.answers,proof:'unknown'}}),null);
+  assert.deepEqual(r.savings,estimate(answers).savings);
+  assert.equal(r.savings.headline,'6.5–13 hours a week');
+  assert.equal(r.recommendations[0].key,'report');
+  assert.match(reportText(r,false),/10,140–[$]20,280/);
+  assert.equal(estimate({...answers,hours:80}).savings.headline,'13–26 hours a week');
 });
 
-test('a task or a problem alone is enough, with relevant pilot steps for a single finding',()=>{
-  for(const pick of [{work:['invoice'], problems:[]},{work:[],problems:['leads']}]) {
-    const r=assess({...body,answers:answers({dispatch:'auto',proof:'clock',...pick})});
+test('all tasks have checks and pilot actions never add extra hours',()=>{
+  for (const [key] of tasks) {
+    const r=assess({...body,answers:{...answers,work:[key]}});
     assert.equal(r.recommendations.length,3);
-    assert.equal(r.recommendations.at(-1).title,'Measure the pilot');
+    assert.ok(r.recommendations[0].check);
+    assert.equal(r.recommendations.filter(i=>i.value).length,1);
   }
 });
 
-test('size and revenue inform automatic estimates without visitor forecasts',()=>{
-  const run = options => assess({...body, answers:answers({dispatch:'auto',proof:'clock',work:['invoice'],problems:[],...options})});
-  const r = run({revenue:'medium'});
-  assert.equal(r.savings.headline,'3–6 hours per month');
-  assert.match(r.savings.annual,/1,080–[$]2,160/);
-  assert.match(reportText(r,false),/^Potential time savings — 3–6 hours per month/);
-  assert.ok(run({revenue:'major'}).recommendations[0].high > r.recommendations[0].high);
-  assert.ok(run({size:'small'}).recommendations[0].high < r.recommendations[0].high);
-  assert.match(run({revenue:'unknown'}).savings.basis,/tasks and team size/);
-  assert.equal(assess({...body,answers:{...body.answers,revenue:'bad'}}),null);
-  assert.deepEqual(assess({...body,estimate:{hours:999}}),assess(body));
-  for (const [key] of rules) assert.ok(Number.isFinite(monthlyHours[key]));
-});
-
-test('bundled tasks count once and pilot checks carry no savings',()=>{
-  const run = problems => assess({...body,answers:answers({dispatch:'auto',proof:'clock',problems})});
-  assert.deepEqual(run([]).savings,run(['exceptions']).savings);
-  assert.equal(run(['exceptions']).recommendations.filter(r=>r.value).length,1);
+test('five selections fit the reported hours',()=>{
+  const a={...answers,work:tasks.slice(0,5).map(t=>t[0])};
+  assert.equal(assess({...body,answers:a}).recommendations.length,5);
+  assert.ok(estimate(a).items.reduce((sum,i)=>sum+i.high,0)<a.hours);
 });
 
 test('report endpoint requires complete answers and a plausible email even in preview', async () => {
