@@ -248,3 +248,57 @@ The bounded release correction is covered by the owner's review/fix/merge/deploy
 Follow-up run 47599979728 succeeded for merge ca848ab55650eedb6cf1145af02b696fb5ab5c77, but hosted browser verification rejected it: trailingSlash: always redirected .mjs and .json file URLs as well as directories. Although /demos/reconciliation redirected correctly, its metrics stayed uninitialized. HTTP inspection showed /demos/reconciliation/app.mjs -> /demos/reconciliation/app.mjs/ and /lib/reconciliation.mjs -> /lib/reconciliation.mjs/, changing relative-import bases. This is confirmed F2 (P1), introduced by the preceding release correction; no successful demo-release claim is made for that run.
 
 Set trailingSlash: auto instead, following the same official Microsoft configuration reference: directory URLs normalize to a trailing slash, while file URLs retain their file form. Keep root-relative page scripts. The failed/old artifacts remain retained for provenance, not as recommended healthy rollbacks. A complete release is verified only after actual module responses, all manifest hashes, both browser demo journeys and directory redirects pass together. No further UI, business logic, workflow permission, paid-tier, mail or DNS changes. Source review is bounded to the one config value and corresponding release evidence; previous focused tests remain applicable, with a fresh build/test run and actual hosted checks required.
+
+## Fractional CTO homepage
+
+Based on the microsoftware draft effd52b. All 16 tests passed with npm test and npm run build:release produced 17 files. Local headless Edge checks at 320, 390, 768, 1024 and 1440 CSS pixels verified homepage width, CTO mailto destination and subject, keyboard navigation to app levels, Basic App preselection and return via Fractional CTO. At 320 and 1440, both demos passed keyboard success, invalid input and reset checks. Inspected homepage screenshots at 390 and 1440. No email sent or hosted release tested.
+
+## Microsoftware first, CTO as an additional service
+
+Restored the original product hero and metadata from effd52b. The experience section uses the documented consulting and clinic background and payroll example from 3f07f6e. The shared navigation lists Apps and Demos before Fractional CTO. This supersedes the earlier CTO-first presentation.
+
+Ran npm test (16 passed) and npm run build:release (17 files). Local headless Edge at 320, 390, 768, 1024 and 1440 CSS pixels verified the original headline, demo anchor, keyboard app selection and Basic App preselection, CTO section targeting and inquiry mailto. At 320 and 1440 both demos passed keyboard success, invalid input and reset checks. Visually checked the 1440 experience section. No email sent or deployment performed.
+
+## Standalone Fractional CTO partnership
+
+The CTO offer follows the complete microsoftware path and describes identifying and personally implementing administrative automation for equity or other negotiated compensation. The experience and payroll example support this independent offer.
+
+Ran npm test (16 passed), npm run build:release (17 files) and git diff --check. Local headless Edge verified the app headline, demo link, keyboard app selection, Basic App preselection, standalone CTO target, email destination and subject, and page width at 320, 390, 768, 1024 and 1440 pixels. Both demos passed keyboard success, invalid input and reset checks at 320 and 1440. Reviewed the 1440 CTO section screenshot. No email sent or deployment performed.
+
+## Fractional CTO copy review
+
+Revised only the CTO section of the page. Verified with npm test (16 passed), npm run build:release (17 files), git diff --check and local headless Edge at 320, 390, 768, 1024 and 1440 CSS pixels. Checked the primary headline, demo link, keyboard app selection, Basic App preselection, CTO target, mailto and width. Both demos passed keyboard success, invalid input and reset checks at 320 and 1440. Reviewed the desktop CTO screenshot. No email or deployment.
+
+## AI-assisted microsoftware positioning
+
+Ran npm test (16 passed), npm run build:release (17 files), and git diff --check. Local Edge at 320, 390, 768, 1024 and 1440 pixels verified the two-line headline, visible app action, no horizontal page overflow, invoice demo total ($560.00 in fictional data), Help me choose and Basic App routing, and separate CTO section and inquiry address. Keyboard success, invalid input and reset for both demos at 320 and 1440. Reviewed desktop and phone layouts. Local checks only. No deployment or email sent.
+
+## Opportunity discovery
+
+npm test passed all 18 tests. npm run build:release generated 20 files. git diff --check passed. Local Edge at widths 320, 390, 768, 1024 and 1440 exercised empty selection, keyboard task choice, invalid and optional estimates, sorting and annualization, editing, reset, five-task selection, no horizontal overflow, prefilled reconciliation request, invalid task fallback, Basic App, Help me choose and Fractional CTO navigation. Checked that estimates were absent from the handoff URL. At 320 and 1440, both demos passed keyboard success, invalid input and reset checks. Reviewed desktop and narrow screenshots. No email sent or deployment.
+
+## Adaptive business assessment
+
+npm test passed 23 checks, including browser-independent branch filtering, empty matches, economic scenarios, server-side validation, rate limiting, mocked Graph acceptance and failure handling. npm run build:release produced 22 static files plus a separately versioned api source directory.
+
+Local Edge preview covered all six sectors at 1440, 390, 320, 1024, 768 and 1280 px. Checked required fields, solo and payroll branching, removing a follow-up by changing an earlier answer, missing and malformed email, preview/report agreement, fictional request handoff, reset, optional invalid then corrected capacity estimates, print media visibility and reflow. Both demos passed keyboard success, invalid and reset paths at 320 and 1440. Reviewed screenshots of the assessment and report. No production deployment, mailbox access, external mail, actual PDF output or hosted Azure execution tested.
+
+## Short assessment and grouped savings report
+
+23 tests passed, including single-sided input, five-item limit, payroll grouping and one scenario across all tasks. Release build generated 22 static files. Local Edge checked the five-screen flow across six sectors at 320, 390, 768, 1024, 1280 and 1440 CSS pixels, empty selection, back navigation, keyboard selection, required and invalid email, grouped payroll, sample 40 hours at 25% and $30/hour, request handoff, reset and both existing demos. No live email or hosted release.
+
+## Automatic estimates
+
+24 tests passed, including revenue opt-out, headcount scaling, duplicate prevention, ignored client forecasts and email output. Release build produced 22 files. Local Edge covered six industries at 320, 390, 768, 1024, 1280 and 1440 CSS pixels, keyboard navigation, empty selection, back, email-only preview gate, invalid email, grouped payroll, dollar and hour ranges, reset, contact handoff and both demos. No live email or deployment.
+
+## Weekly admin workload
+
+24 tests passed. Release build produced 22 files. Local Edge covered all six industry options across 320, 390, 768, 1024, 1280 and 1440 CSS pixels. Verified keyboard input, back navigation retaining hours, empty selection, estimate before email, invalid email, three recommendations, matching preview and full results for 40 hours (6.5–13 weekly hours), reset, request handoff and both demos. No live delivery or deployment.
+
+## Task-specific follow-ups
+
+26 tests passed, covering all 40 problem actions, one to five tasks in pairs, invalid selections and unchanged savings totals. Release build produced 22 files. Edge at 320, 390, 768, 1024, 1280 and 1440 CSS pixels covered three tasks across two pages, multiple selections, required Other text, back navigation, preserved notes in the browser report, estimate before email, reset, handoff and demos. No live email or deployment.
+
+## Automation positioning
+
+26 tests and release build passed. Edge at 320, 390, 768, 1024, 1280 and 1440 CSS pixels verified public homepage language, assessment through report, report handoff, contact prefill for billing, payroll, reporting and form entry, and demo controls. Reviewed mobile hero. Email draft composition tested in isolation. No live delivery or deployment.

@@ -1,6 +1,12 @@
-# Microsoftware product offer
+# Business automation
 
-The owner requested a pivot from consulting to custom-built micro applications.
+The assessment leads. Show the work customers can stop doing by hand with billing, payroll and reporting examples. Keep software size and complexity out of customer decisions. The contact form asks about the current task, tools and desired change. Fractional CTO remains a separate leadership and implementation service.
+
+See [assessment](assessment.md) for discovery and delivery.
+
+## Historical product scope (superseded positioning)
+
+The initial product release followed a pivot from consulting to custom-built micro applications.
 This is a bounded website feature, authorized by “Make that change” on 2026-12-08;
 the initial launch plan and preparation remain historical release evidence.
 

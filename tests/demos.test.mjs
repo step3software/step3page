@@ -65,6 +65,8 @@ test('production build resolves templates, links every local resource and produc
     assert.ok(paths.has('index.html')); assert.ok(paths.has('demos/reconciliation/app.mjs'));
     for (const item of manifest.filter(x => x.path.endsWith('.html'))) {
       const html = await readFile(join(output, item.path), 'utf8');
+      assert.ok(html.includes('href="/#fractional-cto"'));
+      assert.doesNotMatch(html.replace(/<[^>]*>/g," "), /\bapps?\b|microsoftware/i);
       assert.doesNotMatch(html, /{{[A-Z_]+}}/); assert.match(html, /<main id="main"/);
       assert.match(html, /contact@step3software.com/); assert.doesNotMatch(html, /birding|knowledge-assistant/i);
       for (const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
@@ -73,22 +75,38 @@ test('production build resolves templates, links every local resource and produc
       }
     }
     const homepage = await readFile(join(output, 'index.html'), 'utf8');
+    const sample = reconcile(sampleJobs, sampleInvoices);
+    assert.ok(homepage.includes('id="discovery"'));
+    assert.ok(paths.has('discovery.mjs') && paths.has('contact/discovery.mjs') && paths.has('lib/discovery.mjs'));
+    assert.ok(homepage.includes('$' + (sample.notInvoiced / 100).toFixed(2)));
+    assert.ok(homepage.includes('href="/contact/"'));
+    const cto = homepage.match(/<section [^>]*id="fractional-cto"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(cto);
+    assert.match(cto, /equity in your business/);
+    assert.doesNotMatch(cto, /micro app|app level|\/contact\//i);
+    assert.ok(homepage.includes('<h1>All the efficiency.<br><em>None of the slop.</em></h1>'));
+    assert.ok(homepage.includes('id="find-tasks">Start my assessment'));
+    assert.ok(homepage.includes('href="#services">See what we automate'));
+    assert.match(homepage, /id="apps"[\s\S]*id="demos"[\s\S]*id="fractional-cto"/);
+    assert.ok(cto.includes('mailto:contact@step3software.com?subject=Fractional%20CTO%20inquiry'));
     assert.doesNotMatch(homepage, /https?:\/\/[^"]+\.(?:js|css)/);
     const receipt = JSON.parse(await readFile(join(output, 'release-manifest.json')));
     assert.equal(receipt.release, true); assert.equal(receipt.files.length, manifest.length);
   } finally { await rm(output, { recursive: true, force: true }); }
 });
 
-test('Azure candidate stays on Free and configures static modules without adding an API or database', async () => {
+test('Azure candidate stays on Free and configures static modules with a same-origin assessment endpoint', async () => {
   const template = JSON.parse(await readFile(new URL('../infra/azure-static-web-app.json', import.meta.url)));
   assert.equal(template.resources.length, 1);
   assert.equal(template.resources[0].type, 'Microsoft.Web/staticSites');
   assert.deepEqual(template.resources[0].sku, { name: 'Free', tier: 'Free' });
   const config = JSON.parse(await readFile(new URL('../site/staticwebapp.config.json', import.meta.url)));
   assert.equal(config.mimeTypes['.mjs'], 'text/javascript');
-  assert.match(config.globalHeaders['Content-Security-Policy'], /connect-src 'none'/);
+  assert.match(config.globalHeaders['Content-Security-Policy'], /connect-src 'self'/);
+  assert.equal(config.platform.apiRuntime, 'node:22');
   const deployment = await readFile(new URL('../.github/workflows/deploy-azure.yml', import.meta.url), 'utf8');
   assert.match(deployment, /workflow_dispatch/);
+  assert.match(deployment, /api_location: api/);
   assert.doesNotMatch(deployment, /^\s+(push|pull_request):/m);
   assert.match(deployment, /github.ref == 'refs\/heads\/master'/);
 });

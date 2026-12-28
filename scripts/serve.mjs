@@ -1,3 +1,4 @@
+import { handle } from '../api/handler.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, join, extname, sep } from 'node:path';
@@ -9,6 +10,19 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json; charset=utf-8', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
 createServer(async (req, res) => {
   try {
+    if (req.url === '/api/assessment') {
+      let raw = '';
+      for await (const part of req) {
+        raw += part;
+        if (raw.length > 8192) { res.writeHead(413); res.end(); return; }
+      }
+      let body;
+      try { body = JSON.parse(raw); } catch { res.writeHead(400); res.end(); return; }
+      const result = await handle({ method:req.method, headers:req.headers, body }, { preview:true });
+      res.writeHead(result.status, { 'Content-Type':'application/json', 'Cache-Control':'no-store' });
+      res.end(JSON.stringify(result.body));
+      return;
+    }
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405, { Allow: 'GET, HEAD' }); res.end(); return; }
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     let file = resolve(root, '.' + pathname);

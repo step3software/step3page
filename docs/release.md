@@ -8,6 +8,10 @@ Azure CLI 2.94.0 is connected to the enabled Azure subscription 1. Resource grou
 
 Finish Microsoft 365 mailbox setup and verify receiving and replying before announcing the custom domain. The owner explicitly authorized deploying the website to its Azure hostname; actual mail delivery remains an owner check. Website hosting does not provide a mailbox. Never send deployment credentials through chat or commit them.
 
+## Assessment release
+
+The current candidate adds a managed Node 22 API to the manual release. Review [mailbox, privacy, quota and paired rollback prerequisites](assessment.md) before release. Earlier static-only release evidence does not verify this endpoint.
+
 ## Infrastructure
 
 infra/azure-static-web-app.json declares one Microsoft.Web/staticSites resource on the Free SKU. It adds no database, API, paid edge service, domain registration or DNS zone. site/staticwebapp.config.json uses trailingSlash: auto for directory URL normalization; each interactive page also uses a root-relative module URL so its script does not depend on the visitor typing a trailing slash. No GitHub workflow is auto-generated. The supported resource API version is 2022-09-01, verified against the official reference.

@@ -1,5 +1,7 @@
 # Documentation
 
+- [Assessment](assessment.md) covers branching, report generation, email and deployment prerequisites.
+
 - [Product offer](product-offer.md): current microsoftware levels, requirements flow and change scope.
 - [Launch scope](launch-plan.json): historical initial website and business demos; birding is deferred.
 - [Preparation](preparation.json): exact implementation files, source and checks.

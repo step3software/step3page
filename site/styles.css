@@ -11,3 +11,11 @@
 
 /* Reserve transient feedback space without moving controls or results. */
 @media(max-width:760px){.feedback{min-height:6.4em}.form-grid{grid-template-columns:1fr}}
+
+@media (max-width: 900px) { nav { flex-wrap: wrap; gap: 12px; } }
+
+@media (max-width: 760px) {
+  .site-header .header-inner { position: relative; }
+  .site-header nav { width: 100%; justify-content: space-between; }
+  .site-header .nav-contact { position: absolute; top: 32px; right: 0; max-width: calc(100% - 142px); }
+}
