@@ -42,3 +42,8 @@
   .app-request-page { gap: 28px; }
   .app-request-page .feedback { min-height: 6.4em; }
 }
+
+#fractional-cto { scroll-margin-top: 2rem; }
+#fractional-cto h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1em; }
+#fractional-cto a { color: white; font-weight: 650; text-underline-offset: .22em; }
+#fractional-cto a:focus-visible { outline: 2px solid white; outline-offset: 4px; }

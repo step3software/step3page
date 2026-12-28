@@ -1,8 +1,6 @@
-# Fractional CTO and microsoftware
+# Microsoftware product offer
 
-Fractional CTO leads the homepage and shared navigation. Visitors can email Phillip directly about a technology decision using the configured address and a prefilled subject. The separate micro app path keeps all three levels and the requirements form. No new pricing or availability commitments.
-
-## Microsoftware product offer
+Custom micro apps lead the homepage and navigation. After the demos, Phillip’s consulting experience, clinic CTO role and payroll example explain the experience behind the apps. Fractional CTO services are an additional offer alongside that background. The inquiry link uses the configured email with a prefilled subject, separate from the app requirements form.
 
 The owner requested a pivot from consulting to custom-built micro applications.
 This is a bounded website feature, authorized by “Make that change” on 2026-12-08;

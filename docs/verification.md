@@ -252,3 +252,9 @@ Set trailingSlash: auto instead, following the same official Microsoft configura
 ## Fractional CTO homepage
 
 Based on the microsoftware draft effd52b. All 16 tests passed with npm test and npm run build:release produced 17 files. Local headless Edge checks at 320, 390, 768, 1024 and 1440 CSS pixels verified homepage width, CTO mailto destination and subject, keyboard navigation to app levels, Basic App preselection and return via Fractional CTO. At 320 and 1440, both demos passed keyboard success, invalid input and reset checks. Inspected homepage screenshots at 390 and 1440. No email sent or hosted release tested.
+
+## Microsoftware first, CTO as an additional service
+
+Restored the original product hero and metadata from effd52b. The experience section uses the documented consulting and clinic background and payroll example from 3f07f6e. The shared navigation lists Apps and Demos before Fractional CTO. This supersedes the earlier CTO-first presentation.
+
+Ran npm test (16 passed) and npm run build:release (17 files). Local headless Edge at 320, 390, 768, 1024 and 1440 CSS pixels verified the original headline, demo anchor, keyboard app selection and Basic App preselection, CTO section targeting and inquiry mailto. At 320 and 1440 both demos passed keyboard success, invalid input and reset checks. Visually checked the 1440 experience section. No email sent or deployment performed.
