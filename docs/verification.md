@@ -264,3 +264,7 @@ Ran npm test (16 passed) and npm run build:release (17 files). Local headless Ed
 The CTO offer follows the complete microsoftware path and describes identifying and personally implementing administrative automation for equity or other negotiated compensation. The experience and payroll example support this independent offer.
 
 Ran npm test (16 passed), npm run build:release (17 files) and git diff --check. Local headless Edge verified the app headline, demo link, keyboard app selection, Basic App preselection, standalone CTO target, email destination and subject, and page width at 320, 390, 768, 1024 and 1440 pixels. Both demos passed keyboard success, invalid input and reset checks at 320 and 1440. Reviewed the 1440 CTO section screenshot. No email sent or deployment performed.
+
+## Fractional CTO copy review
+
+Revised only the CTO section of the page. Verified with npm test (16 passed), npm run build:release (17 files), git diff --check and local headless Edge at 320, 390, 768, 1024 and 1440 CSS pixels. Checked the primary headline, demo link, keyboard app selection, Basic App preselection, CTO target, mailto and width. Both demos passed keyboard success, invalid input and reset checks at 320 and 1440. Reviewed the desktop CTO screenshot. No email or deployment.
