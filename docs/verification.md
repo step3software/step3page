@@ -258,3 +258,9 @@ Based on the microsoftware draft effd52b. All 16 tests passed with npm test and 
 Restored the original product hero and metadata from effd52b. The experience section uses the documented consulting and clinic background and payroll example from 3f07f6e. The shared navigation lists Apps and Demos before Fractional CTO. This supersedes the earlier CTO-first presentation.
 
 Ran npm test (16 passed) and npm run build:release (17 files). Local headless Edge at 320, 390, 768, 1024 and 1440 CSS pixels verified the original headline, demo anchor, keyboard app selection and Basic App preselection, CTO section targeting and inquiry mailto. At 320 and 1440 both demos passed keyboard success, invalid input and reset checks. Visually checked the 1440 experience section. No email sent or deployment performed.
+
+## Standalone Fractional CTO partnership
+
+The CTO offer follows the complete microsoftware path and describes identifying and personally implementing administrative automation for equity or other negotiated compensation. The experience and payroll example support this independent offer.
+
+Ran npm test (16 passed), npm run build:release (17 files) and git diff --check. Local headless Edge verified the app headline, demo link, keyboard app selection, Basic App preselection, standalone CTO target, email destination and subject, and page width at 320, 390, 768, 1024 and 1440 pixels. Both demos passed keyboard success, invalid input and reset checks at 320 and 1440. Reviewed the 1440 CTO section screenshot. No email sent or deployment performed.

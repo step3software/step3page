@@ -1,6 +1,6 @@
 # Microsoftware product offer
 
-Custom micro apps lead the homepage and navigation. After the demos, Phillip’s consulting experience, clinic CTO role and payroll example explain the experience behind the apps. Fractional CTO services are an additional offer alongside that background. The inquiry link uses the configured email with a prefilled subject, separate from the app requirements form.
+Custom micro apps lead the homepage and navigation. After the app request, a standalone Fractional CTO section offers hands-on administrative automation. Phillip identifies opportunities and implements them personally for equity or another negotiated arrangement. His consulting and clinic experience and payroll workflow illustrate the work. The inquiry link uses the configured email with a prefilled subject, independent of the app requirements form.
 
 The owner requested a pivot from consulting to custom-built micro applications.
 This is a bounded website feature, authorized by “Make that change” on 2026-12-08;

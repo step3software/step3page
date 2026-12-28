@@ -74,12 +74,15 @@ test('production build resolves templates, links every local resource and produc
       }
     }
     const homepage = await readFile(join(output, 'index.html'), 'utf8');
-    assert.ok(homepage.includes('id="fractional-cto"'));
+    const cto = homepage.match(/<section [^>]*id="fractional-cto"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(cto);
+    assert.match(cto, /equity in your business/);
+    assert.doesNotMatch(cto, /micro app|app level|\/contact\//i);
     assert.ok(homepage.includes('<h1>Small apps.<br><em>Built for you.</em></h1>'));
     assert.ok(homepage.includes('href="#apps">Choose your app level'));
     assert.ok(homepage.includes('href="#demos">Try an example'));
     assert.match(homepage, /id="apps"[\s\S]*id="demos"[\s\S]*id="fractional-cto"/);
-    assert.ok(homepage.includes('mailto:contact@step3software.com?subject=Fractional%20CTO%20inquiry'));
+    assert.ok(cto.includes('mailto:contact@step3software.com?subject=Fractional%20CTO%20inquiry'));
     assert.doesNotMatch(homepage, /https?:\/\/[^"]+\.(?:js|css)/);
     const receipt = JSON.parse(await readFile(join(output, 'release-manifest.json')));
     assert.equal(receipt.release, true); assert.equal(receipt.files.length, manifest.length);
